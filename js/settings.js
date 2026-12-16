@@ -158,7 +158,7 @@ window.SITE = {
   },
 
   about: [
-    "Hey, I’m xCh4rL0ttEx. MCBE script developer, CEO of Sentinel Systems and a gamer girl with black eyeliner, big headphones and an energy drink never far away.",
+    "Hey, I’m xCh4rL0ttEx. An MCBE script developer, CEO of Sentinel Systems and a gamer girl with black eyeliner, big headphones and an energy drink never far away.",
     "I write scripts for Minecraft Bedrock and build tools that keep servers safer. I co-own and run Sentinel-Database with a small team of devs.",
     "Most of that is Script API systems and add-ons, plus the tools behind Sentinel-Database, which logs, verifies and archives player behaviour across servers so repeat offenders can’t just hop to the next one.",
     "Outside of Minecraft I run Sentinel Systems as founder and CEO, and I have a day job at Excalibur-Enterprises, the place that gave me a chance when nobody else would.",
