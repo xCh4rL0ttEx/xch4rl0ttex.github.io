@@ -28,6 +28,11 @@ window.SITE = {
         title: "Alice In Chains - Nutshell",
         url: "https://ik.imagekit.io/sentineldb/audio-media/Alice%20In%20Chains%20-%20Nutshell.mp3?updatedAt=1797443998568",
         cover: "images/nutshell-cover.jpg"
+      },
+      {
+        title: "LÖVI - Intertwined",
+        url: "https://ik.imagekit.io/sentineldb/audio-media/L%C3%96VI%20-%20Intertwined.mp3?updatedAt=1797459634927",
+        cover: "images/intertwined-cover.jpg"
       }
     ],
     volume: 0.4,
