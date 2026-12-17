@@ -208,6 +208,8 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.nav-ind{transition:none}}
 
 /* Pages */
+/* open pages at the very top, not under the header */
+.page{scroll-margin-top:300px}
 .page:not(.on){display:none!important}
 .page.on{animation:pageIn .35s ease}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}}
