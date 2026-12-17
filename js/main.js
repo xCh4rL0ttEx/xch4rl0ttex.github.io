@@ -52,12 +52,20 @@
     about.appendChild(fg);
   }
   about.appendChild(el('h2','about-h','Skills'));
+  /* skill still being learned, with a progress bar */
+  function learnChip(t){
+    var c=el('span','chip mono chip-learn',t.name),bar=el('span','learn-bar'),fill=el('span');
+    bar.setAttribute('aria-hidden','true');fill.style.width=t.percent+'%';
+    bar.appendChild(fill);c.appendChild(bar);c.appendChild(el('span',null,t.percent+'%'));
+    return c;
+  }
   var sg=el('div','skill-groups');
   (S.skills||[]).forEach(function(g){
     if(typeof g==='string')g={title:'',items:[g]};
     var box=el('div','skill-group');
     if(g.title)box.appendChild(el('p','label-caps',g.title));
-    var ch=el('div','chips');(g.items||[]).forEach(function(t){ch.appendChild(el('span','chip mono',t))});
+    if(g.note)box.appendChild(el('p','skill-note',g.note));
+    var ch=el('div','chips');(g.items||[]).forEach(function(t){ch.appendChild(typeof t==='string'?el('span','chip mono',t):learnChip(t))});
     box.appendChild(ch);sg.appendChild(box);
   });
   about.appendChild(sg);
