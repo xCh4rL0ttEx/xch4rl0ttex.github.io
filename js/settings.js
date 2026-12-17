@@ -146,6 +146,13 @@ window.SITE = {
     ]
   },
 
+  /* Christmas decorations around the avatar, shown between these dates */
+  decorations: {
+    enabled: true,
+    from: { month: 12, day: 1 },
+    to:   { month: 1,  day: 6 }
+  },
+
   weather: {
     city: "Sheffield",
     lat: 53.383,

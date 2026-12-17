@@ -6,5 +6,5 @@
     "strict": true,
     "outDir": "../js"
   },
-  "files": ["countdown.ts"]
+  "files": ["countdown.ts", "decorations.ts"]
 }

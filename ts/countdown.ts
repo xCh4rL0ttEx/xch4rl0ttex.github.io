@@ -13,7 +13,7 @@ interface CountdownSettings {
 }
 
 interface Window {
-  SITE?: { timeZone?: string; countdown?: CountdownSettings };
+  SITE?: { timeZone?: string; countdown?: CountdownSettings; decorations?: DecorationSettings };
 }
 
 (function (): void {
