@@ -381,3 +381,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 
 /* Home tiles */
 .m-label{display:block}
+
+/* Countdown */
+.countdown{margin:20px 0 0;font-size:.92rem;font-weight:600;color:var(--accent)}
+.countdown[hidden]{display:none}

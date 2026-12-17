@@ -137,6 +137,15 @@ window.SITE = {
 
   timeZone: "Europe/London",
 
+  /* countdown on the Home page, hidden until an event is this many days away */
+  countdown: {
+    showWithin: 60,
+    events: [
+      { name: "Christmas", month: 12, day: 25, message: "Merry Christmas" },
+      { name: "New Year",  month: 1,  day: 1,  message: "Happy New Year" }
+    ]
+  },
+
   weather: {
     city: "Sheffield",
     lat: 53.383,
