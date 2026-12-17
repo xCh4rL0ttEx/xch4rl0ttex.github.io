@@ -232,7 +232,9 @@ window.SITE = {
         { title: "Admin",     items: ["Admin hub", "Sentinel AI", "Discord bot"] }
       ] },
     { name: "Sentinel Systems", badge: "Company", lang: "Founder", desc: "Founder and CEO. Sentinel Systems owns and operates the Sentinel-Database Website.", url: "https://sentinel-database.org/", button: "Visit Sentinel-Database" },
-    { name: "MCBE Scripting",   badge: "Scripting", lang: "Script API", desc: "Script developer for Minecraft Bedrock Edition.", url: "" }
+    { name: "MCBE Scripting",   badge: "Scripting", lang: "Script API", desc: "Script developer for Minecraft Bedrock Edition.", url: "" },
+    { name: "Aurebesh Translator", badge: "Web app", lang: "TypeScript / JavaScript", desc: "Turns English into Aurebesh, the alphabet from Star Wars, and helps you read it back. Works offline and can save your text as a picture.", url: "https://xcharlottex.info/Aurebesh-Translator/", button: "Open the translator" },
+    { name: "Bills Widget",        badge: "Widget",  lang: "JavaScript / Swift", desc: "A blank bills widget for your Home screen, on Android and iPhone. Add your own bills, tick them off as you pay them and see what’s left for the month.", url: "https://github.com/xCh4rL0ttEx/bills-widget", button: "See it on GitHub" }
   ],
 
   /* skills, a percent shows a progress bar */
