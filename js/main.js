@@ -111,11 +111,13 @@
   });
   proj.appendChild(pg);
 
-  /* Vehicle */
-  var V=S.vehicle,veh=$('vehicle');
+  /* Vehicle and setup */
+  [['vehicle',S.vehicle],['setup',S.setup]].forEach(function(page){
+  var key=page[0],V=page[1],veh=$(key);
+  if(!V){veh.remove();return}
   if(V){
-    SEC.vehicle.sub=SEC.vehicle.sub||V.blurb;
-    var vh=head(veh,'vehicle');
+    SEC[key].sub=SEC[key].sub||V.blurb;
+    var vh=head(veh,key);
     var vt=el('p','veh-sub mono',V.heading+(V.subtitle?' \u2022 '+V.subtitle:''));vh.firstChild.insertBefore(vt,vh.firstChild.children[1]||null);
     var vs=(V.stats||[]).slice();
     if(V.torque)vs.unshift({label:'Torque',value:V.torque});
@@ -123,7 +125,7 @@
     if((V.photos||[]).length){
       var gal=el('div','gallery');
       V.photos.forEach(function(ph){
-        var gb=el('button');gb.type='button';gb.setAttribute('aria-label','Open photo: '+(ph.alt||'WRX'));
+        var gb=el('button');gb.type='button';gb.setAttribute('aria-label','Open photo: '+(ph.alt||V.heading));
         var gi=el('img');gi.src=ph.src;gi.alt=ph.alt||'';gi.loading='lazy';gb.appendChild(gi);
         gb.addEventListener('click',function(){openBox(ph.src,ph.alt)});gal.appendChild(gb);
       });
@@ -142,6 +144,7 @@
     });
     veh.appendChild(sgr);
   }
+  });
 
   /* Neuro and past */
   [['neuro',S.neuro],['past',S.past]].forEach(function(x){

@@ -172,6 +172,7 @@ window.SITE = {
     games:    { title: "Games",            sub: "" },
     projects: { title: "Projects",         sub: "" },
     vehicle:  { title: "My Vehicle",       sub: "" },
+    setup:    { title: "My Setup",         sub: "" },
     neuro:    { title: "Neurodivergence",  sub: "" },
     past:     { title: "Past Life",        sub: "" },
     privacy:  { title: "Privacy Policy",   sub: "" },
@@ -273,6 +274,27 @@ window.SITE = {
       { title: "Drivetrain", items: ["STI 6-speed gearbox", "ACT heavy-duty clutch and flywheel", "Upgraded axles", "Cusco LSDs (front and rear)"] },
       { title: "Brakes & Suspension", items: ["STI Brembo big brake kit", "Coilovers"] },
       { title: "Wheels & Tyres", items: ["Wide wheels and tyres"] }
+    ]
+  },
+
+  setup: {
+    heading: "My PC",
+    subtitle: "Linux Mint • Ryzen 9 • RTX 4070 Ti SUPER",
+    stats: [
+      { label: "CPU",     value: "Ryzen 9 5900X" },
+      { label: "GPU",     value: "RTX 4070 Ti SUPER" },
+      { label: "RAM",     value: "32 GB DDR4" },
+      { label: "Storage", value: "9 TB NVMe" },
+      { label: "OS",      value: "Linux Mint" }
+    ],
+    blurb: "The machine where all the scripts, plugins, websites and late nights happen.",
+    groups: [
+      { title: "Processor & Cooling", items: ["AMD Ryzen 9 5900X (12 cores, AM4)", "Arctic Liquid Freezer III 360 (360 mm AIO)"] },
+      { title: "Graphics", items: ["MSI GAMING X SLIM RTX 4070 Ti SUPER 16 GB"] },
+      { title: "Memory", items: ["32 GB (2 x 16 GB) DDR4-3600 CL16"] },
+      { title: "Storage", items: ["MSI SPATIUM M482 1 TB PCIe 4.0 NVMe (main)", "2 x MSI SPATIUM M461 4 TB PCIe 4.0 NVMe"] },
+      { title: "Motherboard & Power", items: ["B550 ATX motherboard (3 M.2 slots)", "MSI A750GL PCIE5 750 W 80+ Gold"] },
+      { title: "Case & OS", items: ["MSI MPG Sekira 100P ATX mid tower", "Linux Mint (Cinnamon edition)"] }
     ]
   },
 
