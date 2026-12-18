@@ -147,12 +147,71 @@
   });
 
   /* Neuro and past */
-  [['neuro',S.neuro],['past',S.past]].forEach(function(x){
-    var sec=$(x[0]),list=x[1]||[];if(!list.length){sec.remove();return}
-    head(sec,x[0]);
+  function statStrip(list){
+    var strip=el('div','stat-strip story-stats');
+    list.forEach(function(x){var s=el('div','stat');s.appendChild(el('small',null,x.label));s.appendChild(el('b',null,x.value));strip.appendChild(s)});
+    return strip;
+  }
+  function pullQuote(t){var q=el('blockquote','pull');q.appendChild(el('p',null,t));q.appendChild(el('span','pull-by mono','xCh4rL0ttEx'));return q}
+  function paras(box,list){(list||[]).forEach(function(t){box.appendChild(el('p',null,t))})}
+
+  function buildNeuro(sec,N){
+    if(N.sub)SEC.neuro.sub=SEC.neuro.sub||N.sub;
+    head(sec,'neuro');
+    if((N.stats||[]).length)sec.appendChild(statStrip(N.stats));
+    if(N.lead)sec.appendChild(el('p','story-lead',N.lead));
+    var grid=el('div','grid-2 story-grid');
+    (N.chapters||[]).forEach(function(c,i){
+      var card=el('article','card story-card'+(c.wide?' wide':''));
+      card.appendChild(el('span','story-num mono',String(i+1).padStart(2,'0')));
+      card.appendChild(el('h2',null,c.h));paras(card,c.p);
+      if((c.chips||[]).length){var ch=el('div','chips');c.chips.forEach(function(t){ch.appendChild(el('span','chip',t))});card.appendChild(ch)}
+      grid.appendChild(card);
+      if(i===1&&N.quote)grid.appendChild(pullQuote(N.quote));
+    });
+    sec.appendChild(grid);
+    var end=el('div','story-end');
+    if(N.closing){var cl=el('article','card story-close');cl.appendChild(el('h2',null,N.closing.h));paras(cl,N.closing.p);end.appendChild(cl)}
+    if(N.tips){
+      var tp=el('aside','card story-tips');tp.appendChild(el('p','label-caps',N.tips.h));
+      var ul=el('ul','specs');N.tips.items.forEach(function(t){ul.appendChild(el('li',null,t))});
+      tp.appendChild(ul);end.appendChild(tp);
+    }
+    sec.appendChild(end);
+  }
+
+  function buildPast(sec,P){
+    if(P.sub)SEC.past.sub=SEC.past.sub||P.sub;
+    head(sec,'past');
+    if((P.stats||[]).length)sec.appendChild(statStrip(P.stats));
+    var tl=el('ol','timeline');
+    (P.timeline||[]).forEach(function(t,i){
+      var li=el('li','tl-item'+(t.now?' tl-now':'')),card=el('div','card tl-card');
+      card.appendChild(el('span','tl-when mono',t.when));
+      card.appendChild(el('h2',null,t.h));paras(card,t.p);
+      if((t.record||[]).length){
+        var rb=el('div','record');rb.appendChild(el('p','label-caps','On the record'));
+        var ch=el('div','chips');t.record.forEach(function(r){ch.appendChild(el('span','chip chip-record',r))});
+        rb.appendChild(ch);card.appendChild(rb);
+      }
+      li.appendChild(card);tl.appendChild(li);
+      if(i===2&&P.quote){var q=el('li','tl-quote');q.appendChild(pullQuote(P.quote));tl.appendChild(q)}
+    });
+    sec.appendChild(tl);
+  }
+
+  /* old plain paragraph lists still work */
+  function buildPlain(sec,key,list){
+    head(sec,key);
     var body=el('div','story-body');
     list.forEach(function(t,i){body.appendChild(el('p',i?null:'first',t))});
     sec.appendChild(body);
+  }
+
+  [['neuro',S.neuro,buildNeuro],['past',S.past,buildPast]].forEach(function(x){
+    var sec=$(x[0]),d=x[1];
+    if(!d||(Array.isArray(d)&&!d.length)){sec.remove();return}
+    if(Array.isArray(d))buildPlain(sec,x[0],d);else x[2](sec,d);
   });
 
   $('footTag').textContent='© '+new Date().getFullYear()+' '+S.name;

@@ -343,20 +343,78 @@ window.SITE = {
     ]}
   ],
 
-  neuro: [
-    "I’m AuDHD, autism and ADHD, sharing the same head and constantly arguing about it. The hyperfixations are the loudest part. When something grabs me it grabs me fully, and suddenly it’s four in the morning and I’ve rebuilt the same script six times and it’s still not right.",
-    "The hardest part isn’t the hyperfocus, though. It’s people. When I talk to someone and I click with them, I latch on. It’s not a conscious thing, it just happens. We talk every day for weeks, months, and they become part of the routine. A person I check in with. A constant.",
-    "And then one day they don’t reply. Then a few days pass. Then weeks. No argument, no explanation, just silence. That’s the part that breaks me. I don’t get a reason, so my brain writes a hundred of them, and none of them are kind.",
-    "I spiral. Every time. It doesn’t matter how many times it’s happened before, the same drop happens, into the same pit. I lose interest in everything, I go quiet, I stop eating properly, and I convince myself I did something wrong that I can’t remember doing. It can take weeks to come back out of it.",
-    "The thing I want people to understand is that I don’t do it on purpose. I’m not clingy because I’m needy, I’m clingy because attachment is either zero or one hundred for me and there is no in-between. If you become a person I trust, you become a permanent fixture. So when a fixture disappears without a word, it doesn’t just sting. It destabilises me."
-  ],
+  /* neurodivergence page */
+  neuro: {
+    sub: "Autism and ADHD sharing one head, and what that actually looks like day to day.",
+    stats: [
+      { label: "Brain",      value: "AuDHD" },
+      { label: "Focus",      value: "All or nothing" },
+      { label: "Attachment", value: "0 or 100" },
+      { label: "Bad days",   value: "Can last weeks" }
+    ],
+    lead: "I’m AuDHD, autism and ADHD, sharing the same head and constantly arguing about it.",
+    chapters: [
+      { h: "Hyperfixations", p: [
+        "The hyperfixations are the loudest part. When something grabs me it grabs me fully, and suddenly it’s four in the morning and I’ve rebuilt the same script six times and it’s still not right."
+      ], chips: ["Code", "The WRX", "Same songs on loop", "Big headphones", "Energy drinks"] },
+      { h: "People", p: [
+        "The hardest part isn’t the hyperfocus, though. It’s people. When I talk to someone and I click with them, I latch on. It’s not a conscious thing, it just happens.",
+        "We talk every day for weeks, months, and they become part of the routine. A person I check in with. A constant."
+      ]},
+      { h: "The silence", p: [
+        "And then one day they don’t reply. Then a few days pass. Then weeks. No argument, no explanation, just silence.",
+        "That’s the part that breaks me. I don’t get a reason, so my brain writes a hundred of them, and none of them are kind."
+      ]},
+      { h: "The spiral", p: [
+        "I spiral. Every time. It doesn’t matter how many times it’s happened before, the same drop happens, into the same pit.",
+        "I lose interest in everything, I go quiet, I stop eating properly, and I convince myself I did something wrong that I can’t remember doing. It can take weeks to come back out of it."
+      ]}
+    ],
+    quote: "Attachment is either zero or one hundred for me and there is no in-between.",
+    closing: { h: "What I want you to know", p: [
+      "I don’t do it on purpose. I’m not clingy because I’m needy, I’m clingy because attachment is either zero or one hundred for me.",
+      "If you become a person I trust, you become a permanent fixture. So when a fixture disappears without a word, it doesn’t just sting. It destabilises me."
+    ]},
+    tips: { h: "If I’ve latched on to you", items: [
+      "It’s not on purpose, it just happens",
+      "If you need space, tell me. A reason I can handle",
+      "It’s the silence with no explanation that hurts"
+    ]}
+  },
 
-  past: [
-    "My childhood was not calm. I was a chaotic kid in a chaotic house, and by the time I was a teenager I’d already decided the rules didn’t apply to me. I was in and out of trouble constantly, fights at school, fights outside of it, people around me who thought I was fun to be around for exactly that reason.",
-    "It escalated. I’m not going to pretend it didn’t. By the time it caught up with me properly I had a criminal record that is not small, and I’m not going to dress it up as a phase.",
-    "The record is what it is. It includes Assault, Battery, Class A drugs with intent to use, Class A drugs with intent to distribute, and Carrying an illegal weapon. I own every one of them. I was not a victim of circumstance, I made choices, and I made bad ones.",
-    "The record followed me for years. It cost me jobs, several. You get to the final interview, they run the check, and you watch the energy in the room change. I got very good at hearing a no before it was said out loud.",
-    "The thing that finally gave me a way out was a person, not a system. Excalibur-Enterprises gave me a chance when nobody else would, and the reason is simple: the founder is one of my oldest friends. We’ve known each other twelve, thirteen years. They knew exactly who I was before the record, because they were there for most of it.",
-    "I’m not going to say I fixed everything. I didn’t. I still have a record, I still have the history, and I still carry it. But I have a job I care about, a team that trusts me, and a reason to get up that isn’t just “because I have to.” That’s more than a lot of people get, and I know it."
-  ]
+  /* past life page, shown as a timeline */
+  past: {
+    sub: "Where I came from, what I did, and how I got out the other side.",
+    stats: [
+      { label: "Record",      value: "Not small" },
+      { label: "Owned",       value: "Every bit of it" },
+      { label: "Way out",     value: "Excalibur-Enterprises" },
+      { label: "Friends for", value: "12 to 13 years" }
+    ],
+    timeline: [
+      { when: "Childhood", h: "A chaotic kid in a chaotic house", p: [
+        "My childhood was not calm. I was a chaotic kid in a chaotic house."
+      ]},
+      { when: "Teenage years", h: "The rules didn’t apply to me", p: [
+        "By the time I was a teenager I’d already decided the rules didn’t apply to me. I was in and out of trouble constantly, fights at school, fights outside of it, people around me who thought I was fun to be around for exactly that reason."
+      ]},
+      { when: "It caught up", h: "The record", p: [
+        "It escalated. I’m not going to pretend it didn’t. By the time it caught up with me properly I had a criminal record that is not small, and I’m not going to dress it up as a phase.",
+        "The record is what it is. I own every one of them."
+      ], record: ["Assault", "Battery", "Class A, intent to use", "Class A, intent to distribute", "Carrying an illegal weapon"] },
+      { when: "The years after", h: "Hearing no before it was said", p: [
+        "The record followed me for years. It cost me jobs, several. You get to the final interview, they run the check, and you watch the energy in the room change.",
+        "I got very good at hearing a no before it was said out loud."
+      ]},
+      { when: "The turning point", h: "Excalibur-Enterprises", p: [
+        "The thing that finally gave me a way out was a person, not a system. Excalibur-Enterprises gave me a chance when nobody else would, and the reason is simple: the founder is one of my oldest friends.",
+        "We’ve known each other twelve, thirteen years. They knew exactly who I was before the record, because they were there for most of it."
+      ]},
+      { when: "Now", now: true, h: "Still carrying it, still here", p: [
+        "I’m not going to say I fixed everything. I didn’t. I still have a record, I still have the history, and I still carry it.",
+        "But I have a job I care about, a team that trusts me, and a reason to get up that isn’t just “because I have to.” That’s more than a lot of people get, and I know it."
+      ]}
+    ],
+    quote: "I was not a victim of circumstance, I made choices, and I made bad ones."
+  }
 };
