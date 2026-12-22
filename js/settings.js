@@ -249,7 +249,7 @@ window.SITE = {
   /* skills, a percent shows a progress bar */
   skills: [
     { title: "Languages",         note: "From the ones I find easiest to the hardest", items: ["Python", "Lua", "JavaScript", "Kotlin", "C#", "Swift", "TypeScript", "Java", "C", "C++"] },
-    { title: "Currently learning", note: "I don’t know all of them yet", items: [{ name: "Ruby", percent: 39 }, { name: "Rust", percent: 67 }] },
+    { title: "Currently learning", note: "I don’t know all of them yet", items: [{ name: "Ruby", percent: 49 }, { name: "Rust", percent: 67 }] },
     { title: "Minecraft Bedrock", items: ["Script API", "Behaviour packs", "Resource packs", "JSON UI", "Custom entities & items", "Moderation tools"] },
     { title: "Web",               items: ["HTML", "CSS", "JavaScript", "REST APIs", "Discord webhooks"] },
     { title: "Tools",             items: ["Git & GitHub", "VS Code", "Bedrock Dedicated Server"] },
