@@ -230,7 +230,7 @@ window.SITE = {
         { title: "Tracking",  items: ["Hacker stats", "Flagged players", "Escalations", "Suspicious keywords"] },
         { title: "Lookups",   items: ["XUID", "Minecraft UUID", "Discord ID"] },
         { title: "Sharing",   items: ["Partner networks", "Shared reports", "Shared news"] },
-        { title: "Admin",     items: ["Admin hub", "Sentinel AI", "Discord bot"] }
+        { title: "Admin",     items: ["Admin hub", "Discord bot"] }
       ] },
     { name: "Sentinel Systems", badge: "Company", lang: "Founder", desc: "Founder and CEO. Sentinel Systems owns and operates the Sentinel-Database Website.", url: "https://sentinel-database.org/", button: "Visit Sentinel-Database" },
     { name: "Sentinel-Anticheat", badge: "Anti-cheat", lang: "Java / Kotlin", desc: "An anti-cheat plugin for Minecraft Java servers running Paper, with 31 checks including reach, fly, killaura, timer, scaffold and x-ray. It connects to Sentinel-Database by itself, reporting cheaters it bans and blocking known ones from joining. Lag compensation, Bedrock player support through Geyser, layered anti-xray, setbacks, first-person replays, a staff menu and Discord alerts.", url: "https://github.com/xCh4rL0ttEx/Sentinel-Anticheat", button: "See it on GitHub" },
