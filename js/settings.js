@@ -47,9 +47,9 @@ window.SITE = {
 
   /* links, an empty url shows as coming soon */
   links: [
-    { label: "Discord Profile",           url: "https://discord.com/users/1301679891724501004" },
-    { label: "Sentinel-Database", url: "https://sentinel-database.org/" },
-    { label: "GitHub Profile",            url: "https://github.com/xCh4rL0ttEx" }
+    { label: "Discord Profile",           url: "https://discord.com/users/1301679891724501004", info: "The quickest way to reach me" },
+    { label: "Sentinel-Database", url: "https://sentinel-database.org/", info: "The site I co-own and run" },
+    { label: "GitHub Profile",            url: "https://github.com/xCh4rL0ttEx", info: "All my code and projects" }
   ],
 
   /* weekly schedule for the status, days are 0 Sun to 6 Sat, missing days are days off */
@@ -168,7 +168,7 @@ window.SITE = {
   },
 
   sections: {
-    about:    { title: "About",            sub: "" },
+    about:    { title: "About",            sub: "Who I am, what I make and what I do when I’m not making it." },
     games:    { title: "Games",            sub: "" },
     projects: { title: "Projects",         sub: "" },
     vehicle:  { title: "My Vehicle",       sub: "" },
@@ -179,14 +179,21 @@ window.SITE = {
     terms:    { title: "Terms of Use",     sub: "" }
   },
 
+  /* the line on Home */
   about: [
-    "Hey, I’m xCh4rL0ttEx. An MCBE script developer, CEO of Sentinel Systems and a gamer girl with black eyeliner, big headphones and an energy drink never far away, usually with one song stuck on repeat.",
-    "I write scripts for Minecraft Bedrock and build tools that keep servers safer. I co-own and run Sentinel-Database with a small team of devs.",
-    "Most of that is Script API systems and add-ons, plus the tools behind Sentinel-Database, which logs, verifies and archives player behaviour across servers so repeat offenders can’t just hop to the next one.",
-    "Outside of Minecraft I run Sentinel Systems as founder and CEO, and I have a day job at Excalibur-Enterprises, the place that gave me a chance when nobody else would.",
-    "I’m AuDHD, so when something grabs me it really grabs me. Right now that’s code, a fully rebuilt 2007 WRX running on E85, and the same few songs on loop through big headphones.",
-    "When I’m not coding I’m gaming. Single Player games only for me, not really into multi-player games to be honest with you all."
+    "Hey, I’m xCh4rL0ttEx. An MCBE script developer, CEO of Sentinel Systems and a gamer girl with black eyeliner, big headphones and an energy drink never far away, usually with one song stuck on repeat."
   ],
+
+  /* About page */
+  aboutPage: {
+    lead: "I write scripts for Minecraft Bedrock, make plugins for Java servers, and build the tools that keep both a bit safer.",
+    cards: [
+      { h: "What I build", p: "I co-own and run Sentinel-Database with a small team of devs. It logs, verifies and archives player behaviour across servers, so repeat offenders can’t just hop to the next one. Around that I make Script API systems, add-ons and Paper plugins." },
+      { h: "Where I work", p: "I’m the founder and CEO of Sentinel Systems, and I have a day job at Excalibur-Enterprises, the place that gave me a chance when nobody else would." },
+      { h: "How I’m wired", p: "I’m AuDHD, so when something grabs me it really grabs me. Right now that’s code, a fully rebuilt 2007 WRX on E85, and the same few songs on loop.", link: "More about that", url: "#neuro" },
+      { h: "When I switch off", p: "If I’m not coding, I’m gaming. Single player only. I’m not really into multiplayer, to be honest with you all.", link: "What I play", url: "#games" }
+    ]
+  },
 
   /* quick facts */
   facts: [
@@ -258,14 +265,43 @@ window.SITE = {
     "Car building": "car", "Engine & turbo upgrades": "turbo", "Gaming": "gamepad", "Music on repeat": "headphones",
     "Discord Profile": "discord", "Sentinel-Database": "database", "GitHub Profile": "github" },
 
-  /* skills, a percent shows a progress bar and info adds a line under the name */
+  /* skills, info is the line under the name, a percent shows a progress bar, cols is how many fit in a row */
   skills: [
-    { title: "Languages",         note: "From the ones I find easiest to the hardest", items: ["Python", "Lua", "Ruby", "JavaScript", "Kotlin", "C#", "Swift", "TypeScript", "Java", "C", "C++"] },
-    { title: "Currently learning", note: "I don’t know all of it yet", items: [{ name: "Rust", percent: 67 }] },
-    { title: "Minecraft Bedrock", items: ["Script API", "Behaviour packs", "Resource packs", "JSON UI", "Custom entities & items", "Moderation tools"] },
-    { title: "Web",               items: ["HTML", "CSS", "JavaScript", "REST APIs", "Discord webhooks"] },
-    { title: "Tools",             items: ["Git & GitHub", "VS Code", "Bedrock Dedicated Server"] },
-    { title: "Off the keyboard",  note: "Where I am when I’m not writing code", items: [
+    { title: "Languages", note: "From the ones I find easiest to the hardest, with the one I’m still learning at the end", cols: 4, items: [
+      { name: "Python", info: "Quick scripts, like the one that draws the badges on my GitHub" },
+      { name: "Lua", info: "Small, simple and all over game modding" },
+      { name: "Ruby", info: "Handy little tools, like the ones behind One in a Binary" },
+      { name: "JavaScript", info: "Bedrock scripts, and most of what moves on this site" },
+      { name: "Kotlin", info: "My Paper plugins, side by side with Java" },
+      { name: "C#", info: "Microsoft’s one, big in Unity games and Windows apps" },
+      { name: "Swift", info: "Apple’s one, for iPhone and Mac apps" },
+      { name: "TypeScript", info: "JavaScript that tells you off before it breaks" },
+      { name: "Java", info: "Sentinel-Anticheat and the rest of my server plugins" },
+      { name: "C", info: "No safety net, just you and the memory" },
+      { name: "C++", info: "C with a lot more on top, and the hardest of the lot" },
+      { name: "Rust", percent: 67, info: "Still learning. It checks the prompts for One in a Binary" }
+    ] },
+    { title: "Minecraft Bedrock", note: "The main thing I write for, and where most of my scripts end up", cols: 3, items: [
+      { name: "Script API", info: "JavaScript that runs inside the world, for commands, menus and whole systems" },
+      { name: "Behaviour packs", info: "How mobs, items and blocks act in the game" },
+      { name: "Resource packs", info: "How it all looks and sounds, from textures to models" },
+      { name: "JSON UI", info: "Custom screens and menus, one stubborn JSON file at a time" },
+      { name: "Custom entities & items", info: "New mobs and gear the game never came with" },
+      { name: "Moderation tools", info: "Helping staff spot cheaters and deal with them quickly" }
+    ] },
+    { title: "Web", note: "For the sites and tools around the game", cols: 3, items: [
+      { name: "HTML", info: "The bones of every page, this one included" },
+      { name: "CSS", info: "The purple, the glass and the double borders" },
+      { name: "JavaScript", info: "The live status, the music player and the page switching" },
+      { name: "REST APIs", info: "Getting sites, servers and databases talking to each other" },
+      { name: "Discord webhooks", info: "Sending alerts straight into a channel as they happen" }
+    ] },
+    { title: "Tools", note: "What I use to make it all", cols: 3, items: [
+      { name: "Git & GitHub", info: "Where all my projects live, and every mistake I’ve undone" },
+      { name: "VS Code", info: "Where the code gets written, usually far too late at night" },
+      { name: "Bedrock Dedicated Server", info: "For testing things before they get anywhere near real players" }
+    ] },
+    { title: "Off the keyboard", note: "Where I am when I’m not writing code", cols: 4, items: [
       { name: "Car building", info: "A 2007 WRX I bought stock, then rebuilt from the engine up" },
       { name: "Engine & turbo upgrades", info: "Forged internals, a Garrett G35-900 and a proper E85 tune" },
       { name: "Gaming", info: "Single player only, with forty side quests open and no plan" },

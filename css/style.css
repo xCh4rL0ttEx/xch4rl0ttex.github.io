@@ -231,25 +231,35 @@ html,body{overflow-x:clip}
 .about-h{font-family:var(--font-title);font-weight:600;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;margin:34px 0 14px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .facts .stat b{font-size:.95rem}
-.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
-.skill-group .label-caps{margin:0 0 10px}
 .chip-soon{display:inline-flex;align-items:baseline;gap:8px;color:var(--ink-dim);border-style:dashed;cursor:default}
 .chip-soon em{font-style:normal;font-size:.72rem;font-weight:500;color:var(--accent-3)}
 @media (max-width:920px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.skill-note{margin:-4px 0 12px;font-size:.84rem;color:var(--ink-dim)}
-.has-icon{display:inline-flex;align-items:center;gap:8px}
 .chip-icon{width:18px;height:18px;flex:none}
-.hobbies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.hobby{padding:10px 12px;border-radius:4px;background:#120c1a;border:1px solid var(--line)}
-.hobby.has-icon{display:flex;align-items:flex-start;gap:10px}
-.hobby .chip-icon{margin-top:2px}
-.hobby b{display:block;line-height:1.35;font-size:.84rem;font-weight:600}
-.hobby p{margin:3px 0 0;font-size:.8rem;line-height:1.45;color:var(--ink-dim)}
-@media (max-width:460px){.hobbies{grid-template-columns:1fr}}
-.chip-learn{display:inline-flex;align-items:center;gap:10px}
-.learn-bar{width:96px;height:8px;border-radius:4px;background:#0f0b14;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+/* About cards */
+.story-lead.about-lead{margin:28px 0 24px}
+.about-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.about-link{align-self:flex-start;color:var(--accent);font-size:.88rem;font-weight:600;text-decoration:none}
+.about-link::after{content:" \2192"}
+.about-link:hover{color:var(--accent-2)}
+.info-group{margin-top:44px}
+.info-group .about-h{display:flex;align-items:center;gap:16px;margin:0 0 6px}
+.info-group .about-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.info-note{margin:0 0 16px;font-size:.9rem;color:var(--ink-dim)}
+.info-grid{display:flex;flex-wrap:wrap;gap:10px}
+.info-card{--cols:3;flex:1 1 calc((100% - (var(--cols) - 1)*10px)/var(--cols) - 1px);display:flex;align-items:flex-start;gap:13px;min-width:0;padding:15px 16px;border-radius:4px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.cols-4 .info-card{--cols:4}
+.info-card:hover{border-color:rgba(192,132,252,.5);background:var(--surface-raised)}
+.info-card .chip-icon{width:26px;height:26px;margin-top:1px}
+.info-text{min-width:0;flex:1}
+.info-name{display:block;font-size:.88rem;font-weight:600;line-height:1.35}
+.info-text p{margin:5px 0 0;font-size:.84rem;line-height:1.5;color:var(--ink-dim)}
+.info-learn{border-color:rgba(244,114,182,.45)}
+.learn-row{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:.78rem}
+.learn-bar{flex:1;height:8px;border-radius:4px;background:#0f0b14;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+@media (max-width:1000px){.cols-4 .info-card{--cols:2}}
+@media (max-width:760px){.info-card{--cols:2}.about-cards{grid-template-columns:1fr}}
+@media (max-width:480px){.info-card,.cols-4 .info-card{--cols:1}}
 .learn-bar span{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#a5b4fc,#c084fc,#f472b6)}
-@media (max-width:640px){.skill-groups{grid-template-columns:1fr}}
 @media (max-width:380px){.facts{grid-template-columns:1fr}}
 
 /* Glass header and footer */

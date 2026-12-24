@@ -43,51 +43,47 @@
     chip.classList.add('has-icon');chip.insertBefore(i,chip.firstChild);
     return chip;
   }
-  function linkChip(l){
-    if(!l.url){var c=el('span','chip chip-soon');c.appendChild(document.createTextNode(l.label));c.appendChild(el('em',null,'coming soon'));c.title=l.label+' link coming soon';return c}
-    var ext=l.url.charAt(0)!=='#';
-    var a=el('a','chip',l.label);a.href=l.url;if(ext){a.target='_blank';a.rel='noopener'}return addIcon(a,l.label);
+  /* a skill, hobby or link with a line about it */
+  function infoCard(t){
+    var c=el(t.url?'a':'div','info-card'),b=el('div','info-text');
+    if(t.url){c.href=t.url;c.target='_blank';c.rel='noopener'}
+    b.appendChild(el('span','info-name mono',t.name||t.label));
+    if(t.info)b.appendChild(el('p',null,t.info));
+    /* still being learned, with a progress bar */
+    if(t.percent!=null){
+      var row=el('div','learn-row'),bar=el('span','learn-bar'),fill=el('span');
+      bar.setAttribute('aria-hidden','true');fill.style.width=t.percent+'%';
+      bar.appendChild(fill);row.appendChild(bar);row.appendChild(el('span','mono',t.percent+'%'));
+      b.appendChild(row);c.classList.add('info-learn');
+    }
+    c.appendChild(b);
+    return addIcon(c,t.name||t.label);
   }
-  var about=$('about');head(about,'about');
-  var ab=el('div','story-body');
-  (S.about.length>1?S.about.slice(1):S.about).forEach(function(t){ab.appendChild(el('p',null,t))});
-  about.appendChild(ab);
+  function infoGroup(title,note,items,cols){
+    var box=el('div','info-group'),g=el('div','info-grid cols-'+(cols||3));
+    box.appendChild(el('h2','about-h',title));
+    if(note)box.appendChild(el('p','info-note',note));
+    items.forEach(function(t){g.appendChild(infoCard(typeof t==='string'?{name:t}:t))});
+    box.appendChild(g);return box;
+  }
+  var about=$('about'),AP=S.aboutPage||{};head(about,'about');
   if((S.facts||[]).length){
-    about.appendChild(el('h2','about-h','Quick facts'));
     var fg=el('div','facts');
     S.facts.forEach(function(f){var d=el('div','stat');d.appendChild(el('small',null,f.label));d.appendChild(el('b',null,f.value));fg.appendChild(d)});
     about.appendChild(fg);
   }
-  about.appendChild(el('h2','about-h','Skills'));
-  /* skill still being learned, with a progress bar */
-  function learnChip(t){
-    var c=el('span','chip mono chip-learn',t.name),bar=el('span','learn-bar'),fill=el('span');
-    bar.setAttribute('aria-hidden','true');fill.style.width=t.percent+'%';
-    bar.appendChild(fill);c.appendChild(bar);c.appendChild(el('span',null,t.percent+'%'));
-    return c;
-  }
-  /* hobby with a line about it */
-  function hobby(t){
-    var c=el('div','hobby'),b=el('div');
-    b.appendChild(el('b','mono',t.name));b.appendChild(el('p',null,t.info));c.appendChild(b);
-    return c;
-  }
-  var sg=el('div','skill-groups');
-  (S.skills||[]).forEach(function(g){
-    if(typeof g==='string')g={title:'',items:[g]};
-    var box=el('div','skill-group');
-    if(g.title)box.appendChild(el('p','label-caps',g.title));
-    if(g.note)box.appendChild(el('p','skill-note',g.note));
-    var ch=el('div',(g.items||[]).some(function(t){return t.info})?'hobbies':'chips');(g.items||[]).forEach(function(t){
-      var text=typeof t==='string',c=text?el('span','chip mono',t):t.info?hobby(t):learnChip(t);
-      ch.appendChild(addIcon(c,text?t:t.name));
-    });
-    box.appendChild(ch);sg.appendChild(box);
+  if(AP.lead)about.appendChild(el('p','story-lead about-lead',AP.lead));
+  var ag=el('div','about-cards');
+  (AP.cards||[]).forEach(function(c,i){
+    var card=el('article','card story-card');
+    card.appendChild(el('span','story-num mono',String(i+1).padStart(2,'0')));
+    card.appendChild(el('h2',null,c.h));card.appendChild(el('p',null,c.p));
+    if(c.url){var a=el('a','about-link',c.link);a.href=c.url;card.appendChild(a)}
+    ag.appendChild(card);
   });
-  about.appendChild(sg);
-  about.appendChild(el('h2','about-h','Find me on'));
-  var al=el('div','chips');(S.links||[]).forEach(function(l){al.appendChild(linkChip(l))});
-  about.appendChild(al);
+  about.appendChild(ag);
+  (S.skills||[]).forEach(function(g){about.appendChild(infoGroup(g.title,g.note,g.items||[],g.cols))});
+  if((S.links||[]).length)about.appendChild(infoGroup('Find me on','Come and say hi',S.links,3));
 
   /* Games */
   var games=$('games');head(games,'games');
