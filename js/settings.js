@@ -229,19 +229,16 @@ window.SITE = {
   ],
 
   projects: [
-    { name: "Sentinel-Database", badge: "Live service", lang: "MCBE / Web", wide: true, url: "https://sentinel-database.org/", button: "Open Sentinel-Database",
+    { name: "Sentinel-Database", badge: "Live service", lang: "MCBE / Web", wide: true,
       desc: "An automated Minecraft behaviour reporting and archival system. It logs, verifies and archives player behaviour across servers, tracks repeat offenders and shares intelligence with partner security networks. Owned and operated by Sentinel Systems and run with a small team of devs.",
       /* features */
       features: [
         { title: "Reporting", items: ["Minecraft reports", "Discord reports", "Report archives", "Evidence media"] },
         { title: "Tracking",  items: ["Hacker stats", "Flagged players", "Escalations", "Suspicious keywords"] },
         { title: "Lookups",   items: ["XUID", "Minecraft UUID", "Discord ID"] },
-        { title: "Sharing",   items: ["Partner networks", "Shared reports", "Shared news"] },
-        { title: "Admin",     items: ["Admin hub", "Discord bot"] }
+        { title: "Sharing",   items: ["Partner networks", "Shared reports", "Shared news"] }
       ] },
-    { name: "Sentinel Systems", badge: "Company", lang: "Founder", desc: "Founder and CEO. Sentinel Systems owns and operates the Sentinel-Database Website.", url: "https://sentinel-database.org/", button: "Visit Sentinel-Database" },
     { name: "Sentinel-Anticheat", badge: "Anti-cheat", lang: "Java / Kotlin", desc: "An anti-cheat plugin for Minecraft Java servers running Paper, with 34 checks including reach, fly, killaura, timer, scaffold and x-ray. It connects to Sentinel-Database by itself, reporting cheaters it bans and blocking known ones from joining. Lag compensation, Bedrock player support through Geyser, layered anti-xray, setbacks, first-person replays, a staff menu and Discord alerts.", url: "https://github.com/xCh4rL0ttEx/Sentinel-Anticheat", button: "See it on GitHub" },
-    { name: "MCBE Scripting",   badge: "Scripting", lang: "Script API", desc: "Script developer for Minecraft Bedrock Edition.", url: "" },
     { name: "Player List HUD", badge: "Plugin", lang: "Java", desc: "A plugin for Minecraft Java servers running Paper. It tidies up the Tab list with ranks, ping and a player count, and adds a /players menu with heads, pages and search. Players don’t need to install anything.", url: "https://github.com/xCh4rL0ttEx/Player-List-HUD", button: "See it on GitHub" },
     { name: "Player Bounties", badge: "Plugin", lang: "Kotlin / Java", desc: "A plugin for Minecraft Java servers running Paper that lets players put money on each other’s heads. Bounties stack up, a board shows everyone who’s wanted, and whoever gets the kill gets paid. Alts can’t farm them.", url: "https://github.com/xCh4rL0ttEx/Player-Bounties", button: "See it on GitHub" },
     { name: "Player Economy", badge: "Plugin", lang: "Java / Kotlin", desc: "Gives every player on a Paper server a balance, made to go with Player Bounties. /balance, /pay, a /baltop leaderboard and admin tools, and it works with any plugin that uses Vault for money.", url: "https://github.com/xCh4rL0ttEx/Player-Economy", button: "See it on GitHub" },
