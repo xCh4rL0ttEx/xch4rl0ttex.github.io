@@ -317,7 +317,7 @@ window.SITE = {
 
   vehicle: {
     heading: "2007 Subaru Impreza WRX",
-    subtitle: "Grey / Silver • E85 • Built, not bought",
+    subtitle: "Gunmetal Silver • E85 • Built, not bought",
     /* photos: { src: "url", alt: "text" } */
     power: "", torque: "",
     photos: [],
@@ -338,7 +338,8 @@ window.SITE = {
       { title: "Fuel & Electronics", icon: "circuitry", items: ["E85 fuel", "Injector Dynamics 2000cc+ injectors", "Twin Walbro fuel pumps", "Upgraded fuel rails and lines", "Haltech standalone ECU", "Professional dyno tune"] },
       { title: "Drivetrain", icon: "gear", items: ["STI 6-speed gearbox", "ACT heavy-duty clutch and flywheel", "Upgraded axles", "Cusco LSDs (front and rear)"] },
       { title: "Brakes & Suspension", icon: "disc", items: ["STI Brembo big brake kit", "Coilovers"] },
-      { title: "Wheels & Tyres", icon: "tire", items: ["Wide wheels and tyres"] }
+      { title: "Wheels & Tyres", icon: "tire", items: ["Wide wheels and tyres"] },
+      { title: "Paint Job", icon: "paint-roller", items: ["Gunmetal Silver paint", "Hydrophobic coating to keep off water and dirt marks", "Ceramic glazing for scratch resistance"] }
     ]
   },
 
