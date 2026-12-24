@@ -254,17 +254,22 @@ window.SITE = {
     "Script API": "script-api", "Behaviour packs": "behaviour-packs", "Resource packs": "resource-packs", "JSON UI": "json-ui", "Custom entities & items": "custom-entities", "Moderation tools": "moderation-tools",
     "HTML": "html", "CSS": "css", "REST APIs": "rest-apis", "Discord webhooks": "discord",
     "Git & GitHub": "github", "VS Code": "vs-code", "Bedrock Dedicated Server": "server",
-    "Car building": "car", "Engine & turbo upgrades": "turbo", "Gaming": "gamepad",
+    "Car building": "car", "Engine & turbo upgrades": "turbo", "Gaming": "gamepad", "Music on repeat": "headphones",
     "Discord Profile": "discord", "Sentinel-Database": "database", "GitHub Profile": "github" },
 
-  /* skills, a percent shows a progress bar */
+  /* skills, a percent shows a progress bar and info adds a line under the name */
   skills: [
     { title: "Languages",         note: "From the ones I find easiest to the hardest", items: ["Python", "Lua", "Ruby", "JavaScript", "Kotlin", "C#", "Swift", "TypeScript", "Java", "C", "C++"] },
     { title: "Currently learning", note: "I don’t know all of it yet", items: [{ name: "Rust", percent: 67 }] },
     { title: "Minecraft Bedrock", items: ["Script API", "Behaviour packs", "Resource packs", "JSON UI", "Custom entities & items", "Moderation tools"] },
     { title: "Web",               items: ["HTML", "CSS", "JavaScript", "REST APIs", "Discord webhooks"] },
     { title: "Tools",             items: ["Git & GitHub", "VS Code", "Bedrock Dedicated Server"] },
-    { title: "Off the keyboard",  items: ["Car building", "Engine & turbo upgrades", "Gaming"] }
+    { title: "Off the keyboard",  note: "Where I am when I’m not writing code", items: [
+      { name: "Car building", info: "A 2007 WRX I bought stock, then rebuilt from the engine up" },
+      { name: "Engine & turbo upgrades", info: "Forged internals, a Garrett G35-900 and a proper E85 tune" },
+      { name: "Gaming", info: "Single player only, with forty side quests open and no plan" },
+      { name: "Music on repeat", info: "Big headphones and the same few songs until I’m sick of them" }
+    ] }
   ],
 
   vehicle: {

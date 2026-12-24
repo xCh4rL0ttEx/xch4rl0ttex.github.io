@@ -66,14 +66,20 @@
     bar.appendChild(fill);c.appendChild(bar);c.appendChild(el('span',null,t.percent+'%'));
     return c;
   }
+  /* hobby with a line about it */
+  function hobby(t){
+    var c=el('div','hobby'),b=el('div');
+    b.appendChild(el('b','mono',t.name));b.appendChild(el('p',null,t.info));c.appendChild(b);
+    return c;
+  }
   var sg=el('div','skill-groups');
   (S.skills||[]).forEach(function(g){
     if(typeof g==='string')g={title:'',items:[g]};
     var box=el('div','skill-group');
     if(g.title)box.appendChild(el('p','label-caps',g.title));
     if(g.note)box.appendChild(el('p','skill-note',g.note));
-    var ch=el('div','chips');(g.items||[]).forEach(function(t){
-      var text=typeof t==='string',c=text?el('span','chip mono',t):learnChip(t);
+    var ch=el('div',(g.items||[]).some(function(t){return t.info})?'hobbies':'chips');(g.items||[]).forEach(function(t){
+      var text=typeof t==='string',c=text?el('span','chip mono',t):t.info?hobby(t):learnChip(t);
       ch.appendChild(addIcon(c,text?t:t.name));
     });
     box.appendChild(ch);sg.appendChild(box);
