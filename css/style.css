@@ -86,6 +86,17 @@ body{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;background:var(
 .specs li::before{content:"+ ";color:var(--accent-2);font-weight:700}
 .spec-grid .card{padding:20px;gap:10px}
 .spec-grid .card h2{font-size:1.05rem}
+.turntable{position:relative;margin-bottom:18px;border:3px double var(--line);border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,rgba(192,132,252,.2),rgba(244,114,182,.07) 45%,transparent 72%)}
+.turn-stage{position:relative;aspect-ratio:2/1;cursor:grab;outline-offset:-4px}
+.turn-stage:active{cursor:grabbing}
+.turn-stage img,.turn-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.turn-stage img{object-fit:contain;transition:opacity .4s}
+.turn-stage.loading img{animation:turn-load 1.6s ease-in-out infinite alternate}
+.turn-stage.ready img{opacity:0;pointer-events:none}
+.turn-hint{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font-size:12px;opacity:.75;pointer-events:none}
+@keyframes turn-load{to{opacity:.55}}
+@media (max-width:640px){.turn-stage{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){.turn-stage.loading img{animation:none}}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .gallery button{aspect-ratio:4/3;padding:0;overflow:hidden;cursor:pointer;background:none;border:1px solid var(--line);border-radius:var(--radius-md)}
 .gallery button:hover{border-color:var(--accent)}

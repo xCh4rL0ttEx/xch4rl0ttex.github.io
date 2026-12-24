@@ -161,6 +161,25 @@
   });
   proj.appendChild(pg);
 
+  /* 3D car, only loads once the Vehicle page is opened */
+  function turntable(m){
+    var w=el('div','turntable'),stage=el('div','turn-stage loading'),pic=el('img'),hint=el('p','turn-hint mono',m.hint),started=false;
+    pic.src=m.picture;pic.alt=m.alt||'';pic.loading='lazy';
+    stage.appendChild(pic);w.appendChild(stage);w.appendChild(hint);
+    stage.setAttribute('role','img');stage.setAttribute('aria-label',m.alt||'');
+    function start(){
+      if(started)return;started=true;
+      import('./car.js?v=430790c6').then(function(c){return c.showCar(stage,m)}).then(function(){
+        stage.classList.remove('loading');stage.classList.add('ready');
+      }).catch(function(){stage.classList.remove('loading');hint.remove()});
+    }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();start()}});
+      io.observe(stage);
+    }else hint.remove();
+    return w;
+  }
+
   /* Vehicle and setup */
   [['vehicle',S.vehicle],['setup',S.setup]].forEach(function(page){
   var key=page[0],V=page[1],veh=$(key);
@@ -172,6 +191,7 @@
     var vs=(V.stats||[]).slice();
     if(V.torque)vs.unshift({label:'Torque',value:V.torque});
     if(V.power)vs.unshift({label:'Power',value:V.power});
+    if(V.model&&V.model.src)veh.appendChild(turntable(V.model));
     if((V.photos||[]).length){
       var gal=el('div','gallery');
       V.photos.forEach(function(ph){

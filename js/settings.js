@@ -318,6 +318,8 @@ window.SITE = {
   vehicle: {
     heading: "2007 Subaru Impreza WRX",
     subtitle: "Gunmetal Silver • E85 • Built, not bought",
+    /* the 3D car: picture shows first and if 3D can't load, turn is where it starts in degrees, shade is how dark the paint is */
+    model: { src: "images/car/wrx.glb", picture: "images/car/wrx.webp", alt: "Gunmetal silver Subaru Impreza WRX", hint: "Drag to turn it around", turn: -30, shade: .5 },
     /* photos: { src: "url", alt: "text" } */
     power: "", torque: "",
     photos: [],
