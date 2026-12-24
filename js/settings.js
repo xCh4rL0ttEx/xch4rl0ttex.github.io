@@ -249,7 +249,8 @@ window.SITE = {
     { name: "One in a Binary", badge: "Web game", lang: "TypeScript / Rust / Ruby", desc: "A daily coding trivia game where the rarest answer wins. Seven prompts like “Name a Git command”, 25 seconds each, and the more obscure your answer, the more points it scores. Each prompt hides one answer worth the full 100.", url: "https://xcharlottex.info/1inabinary/", button: "Play One in a Binary" }
   ],
 
-  /* icons for skills and links, from images/icons */
+  /* icons for skills and links, from images/icons. Raise the version after changing one */
+  iconsVersion: 2,
   icons: { "Python": "python", "Lua": "lua", "Ruby": "ruby", "JavaScript": "javascript", "Kotlin": "kotlin", "C#": "csharp", "Swift": "swift", "TypeScript": "typescript", "Java": "java", "C": "c", "C++": "cpp", "Rust": "rust",
     "Script API": "script-api", "Behaviour packs": "behaviour-packs", "Resource packs": "resource-packs", "JSON UI": "json-ui", "Custom entities & items": "custom-entities", "Moderation tools": "moderation-tools",
     "HTML": "html", "CSS": "css", "REST APIs": "rest-apis", "Discord webhooks": "discord",

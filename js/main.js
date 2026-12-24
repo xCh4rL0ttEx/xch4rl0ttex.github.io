@@ -39,7 +39,7 @@
   /* put an icon in front of its name */
   function addIcon(chip,name){
     var file=(S.icons||{})[name];if(!file)return chip;
-    var i=el('img','chip-icon');i.src='images/icons/'+file+'.svg';i.alt='';i.width=16;i.height=16;
+    var i=el('img','chip-icon');i.src='images/icons/'+file+'.svg?v='+(S.iconsVersion||1);i.alt='';i.width=16;i.height=16;
     chip.classList.add('has-icon');chip.insertBefore(i,chip.firstChild);
     return chip;
   }

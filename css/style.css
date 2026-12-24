@@ -243,7 +243,7 @@ html,body{overflow-x:clip}
 .hobby{padding:10px 12px;border-radius:4px;background:#120c1a;border:1px solid var(--line)}
 .hobby.has-icon{display:flex;align-items:flex-start;gap:10px}
 .hobby .chip-icon{margin-top:2px}
-.hobby b{font-size:.84rem;font-weight:600}
+.hobby b{display:block;line-height:1.35;font-size:.84rem;font-weight:600}
 .hobby p{margin:3px 0 0;font-size:.8rem;line-height:1.45;color:var(--ink-dim)}
 @media (max-width:460px){.hobbies{grid-template-columns:1fr}}
 .chip-learn{display:inline-flex;align-items:center;gap:10px}
