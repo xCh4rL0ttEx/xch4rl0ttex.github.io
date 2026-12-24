@@ -318,8 +318,9 @@ window.SITE = {
   vehicle: {
     heading: "2007 Subaru Impreza WRX",
     subtitle: "Gunmetal Silver • E85 • Built, not bought",
-    /* the 3D car: picture shows first and if 3D can't load, turn is where it starts in degrees, shade is how dark the paint is */
-    model: { src: "images/car/wrx.glb", picture: "images/car/wrx.webp", alt: "Gunmetal silver Subaru Impreza WRX", hint: "Drag to turn it around", turn: -30, shade: .5 },
+    /* the 3D car: picture shows first and if 3D can't load, turn is where it starts in degrees, credit has to stay for the licence */
+    model: { src: "images/car/wrx-sti.glb", picture: "images/car/wrx-sti.webp", alt: "Gunmetal silver Subaru Impreza WRX", hint: "Drag to turn it around", turn: 240,
+      credit: { name: "Mona x Supercars", url: "https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-version-vi-gc8-457f01e7e8d14b088e3f092c1be9e75c", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", note: "repainted" } },
     /* photos: { src: "url", alt: "text" } */
     power: "", torque: "",
     photos: [],
@@ -336,7 +337,7 @@ window.SITE = {
       { title: "Engine Internals", icon: "engine", items: ["Forged Manley pistons and rods", "ARP head studs", "Ferrea valve springs"] },
       { title: "Cooling & Lubrication", icon: "thermometer-cold", items: ["Oil cooler and baffled sump", "Bigger radiator"] },
       { title: "Turbo & Intake", icon: "fan", items: ["Garrett G35-900 turbo", "Tial external wastegate", "Aftermarket exhaust manifold", "Process West front-mount intercooler", "Upgraded intake manifold"] },
-      { title: "Exhaust", icon: "wind", items: ["3\" to 3.5\" turbo-back exhaust"] },
+      { title: "Exhaust", icon: "wind", items: ["3\" to 3.5\" turbo-back exhaust", "Turbo-back means everything after the turbo is replaced: downpipe, mid pipe and back box", "Much wider than the standard pipes, so the G35-900 can breathe", "Less back pressure, so the turbo spools up quicker", "Also the reason small dogs are scared of it"] },
       { title: "Fuel & Electronics", icon: "circuitry", items: ["E85 fuel", "Injector Dynamics 2000cc+ injectors", "Twin Walbro fuel pumps", "Upgraded fuel rails and lines", "Haltech standalone ECU", "Professional dyno tune"] },
       { title: "Drivetrain", icon: "gear", items: ["STI 6-speed gearbox", "ACT heavy-duty clutch and flywheel", "Upgraded axles", "Cusco LSDs (front and rear)"] },
       { title: "Brakes & Suspension", icon: "disc", items: ["STI Brembo big brake kit", "Coilovers"] },

@@ -161,15 +161,27 @@
   });
   proj.appendChild(pg);
 
+  /* who made the 3D car */
+  function carCredit(c){
+    var p=el('p','turn-credit','3D model by ');
+    [[c.name,c.url],[c.licence,c.licenceUrl]].forEach(function(x,i){
+      if(i)p.appendChild(document.createTextNode(', '));
+      var a=el('a',null,x[0]);a.href=x[1];a.target='_blank';a.rel='noopener noreferrer';p.appendChild(a);
+    });
+    if(c.note)p.appendChild(document.createTextNode(', '+c.note));
+    return p;
+  }
+
   /* 3D car, only loads once the Vehicle page is opened */
   function turntable(m){
     var w=el('div','turntable'),stage=el('div','turn-stage loading'),pic=el('img'),hint=el('p','turn-hint mono',m.hint),started=false;
     pic.src=m.picture;pic.alt=m.alt||'';pic.loading='lazy';
-    stage.appendChild(pic);w.appendChild(stage);w.appendChild(hint);
+    stage.appendChild(pic);stage.appendChild(hint);w.appendChild(stage);
+    if(m.credit)w.appendChild(carCredit(m.credit));
     stage.setAttribute('role','img');stage.setAttribute('aria-label',m.alt||'');
     function start(){
       if(started)return;started=true;
-      import('./car.js?v=430790c6').then(function(c){return c.showCar(stage,m)}).then(function(){
+      import('./car.js?v=cbafb5da').then(function(c){return c.showCar(stage,m)}).then(function(){
         stage.classList.remove('loading');stage.classList.add('ready');
       }).catch(function(){stage.classList.remove('loading');hint.remove()});
     }

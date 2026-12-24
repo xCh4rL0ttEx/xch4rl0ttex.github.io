@@ -7,7 +7,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
-interface CarModel { src: string; turn?: number; shade?: number; }
+interface CarModel { src: string; turn?: number; }
 
 /* soft shadow under the car */
 function shadow(): CanvasTexture {
@@ -105,10 +105,6 @@ export function showCar(box: HTMLElement, car: CarModel): Promise<void> {
 
   return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(car.src).then(file => {
     const model = file.scene;
-    /* darken the paint to gunmetal */
-    model.traverse(o => {
-      if (o instanceof Mesh && o.material instanceof MeshStandardMaterial) o.material.color.setScalar(car.shade || 1);
-    });
     /* same size and place whatever the file uses */
     const pivot = new Group();
     pivot.add(model);

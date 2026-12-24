@@ -93,7 +93,9 @@ body{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;background:var(
 .turn-stage img{object-fit:contain;transition:opacity .4s}
 .turn-stage.loading img{animation:turn-load 1.6s ease-in-out infinite alternate}
 .turn-stage.ready img{opacity:0;pointer-events:none}
-.turn-hint{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font-size:12px;opacity:.75;pointer-events:none}
+.turn-hint{position:absolute;z-index:1;left:0;right:0;bottom:10px;margin:0;text-align:center;font-size:12px;opacity:.75;pointer-events:none}
+.turn-credit{margin:0;padding:8px 12px;text-align:center;font-size:12px;opacity:.7;border-top:1px solid var(--line)}
+.turn-credit a{color:inherit;text-decoration:underline}
 @keyframes turn-load{to{opacity:.55}}
 @media (max-width:640px){.turn-stage{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){.turn-stage.loading img{animation:none}}
