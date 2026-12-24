@@ -37,9 +37,13 @@
 
   /* About */
   /* put an icon in front of its name */
+  function icon(file,cls){
+    var i=el('img',cls);i.src='images/icons/'+file+'.svg?v='+(S.iconsVersion||1);i.alt='';
+    return i;
+  }
   function addIcon(chip,name){
     var file=(S.icons||{})[name];if(!file)return chip;
-    var i=el('img','chip-icon');i.src='images/icons/'+file+'.svg?v='+(S.iconsVersion||1);i.alt='';i.width=16;i.height=16;
+    var i=icon(file,'chip-icon');
     chip.classList.add('has-icon');chip.insertBefore(i,chip.firstChild);
     return chip;
   }
@@ -90,6 +94,7 @@
   var gl=el('div','games');
   S.games.forEach(function(g){
     var d=el('article','game'),top=el('div','game-top');
+    if(g.icon)top.appendChild(icon(g.icon,'game-icon'));
     if(g.year)top.appendChild(el('span','game-year mono',g.year));
     d.appendChild(top);
     d.appendChild(el('h2',null,g.name));

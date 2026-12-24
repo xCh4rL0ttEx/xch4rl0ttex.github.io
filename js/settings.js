@@ -208,22 +208,22 @@ window.SITE = {
   ],
 
   games: [
-    { name: "Minecraft",     tag: "Sandbox",  year: "2011", by: "Mojang Studios",
+    { name: "Minecraft", icon: "game-minecraft",     tag: "Sandbox",  year: "2011", by: "Mojang Studios",
       about: "Open world sandbox about building, mining and surviving in a world made of blocks.",
       desc: "Six farms started, none finished, energy drink empty, sun’s up, build’s still “almost done.”" },
-    { name: "Fallout 4",     tag: "RPG",      year: "2015", by: "Bethesda Game Studios",
+    { name: "Fallout 4", icon: "game-fallout",     tag: "RPG",      year: "2015", by: "Bethesda Game Studios",
       about: "Post-apocalyptic RPG set in the ruins of Boston, with settlement building and crafting.",
       desc: "Went to do the main quest, got distracted by a lamp, rebuilt the whole settlement instead. Quest log still empty." },
-    { name: "Skyrim",        tag: "RPG",      year: "2011", by: "Bethesda Game Studios",
+    { name: "Skyrim", icon: "game-skyrim",        tag: "RPG",      year: "2011", by: "Bethesda Game Studios",
       about: "Open world fantasy RPG in the frozen province of Skyrim, full of dragons, guilds and dungeons.",
       desc: "Made a new character to actually do the main quest, picked flowers for four hours, abandoned it, made another one." },
-    { name: "Mirror’s Edge Catalyst", tag: "Parkour",  year: "2016", by: "DICE",
+    { name: "Mirror’s Edge Catalyst", icon: "game-mirrors-edge", tag: "Parkour",  year: "2016", by: "DICE",
       about: "Open world parkour game, free-running across the glass towers of the City of Glass as Faith.",
       desc: "Tabbed out mid-run, forgot the route, restarted twice, then couldn’t decide if it was a speedrun or just vibes." },
-    { name: "Dying Light 2",   tag: "Survival", year: "2022", by: "Techland",
+    { name: "Dying Light 2", icon: "game-dying-light",   tag: "Survival", year: "2022", by: "Techland",
       about: "Open world zombie survival with parkour across a decaying city, where the nights turn deadly.",
       desc: "Tabbed out during a night run, came back to a volatile on her face, screamed, headphones still on, doing it again." },
-    { name: "The Witcher 3",   tag: "RPG",      year: "2015", by: "CD Projekt Red",
+    { name: "The Witcher 3", icon: "game-witcher",   tag: "RPG",      year: "2015", by: "CD Projekt Red",
       about: "Open world dark fantasy RPG following Geralt of Rivia, monster hunter, on the hunt for Ciri.",
       desc: "Came for Gwent, forgot there was a plot, forty side quests open, romanced everyone, still hasn’t met Ciri." }
   ],
@@ -257,7 +257,7 @@ window.SITE = {
   ],
 
   /* icons for skills and links, from images/icons. Raise the version after changing one */
-  iconsVersion: 3,
+  iconsVersion: 4,
   icons: { "Python": "python", "Lua": "lua", "Ruby": "ruby", "JavaScript": "javascript", "Kotlin": "kotlin", "C#": "csharp", "Swift": "swift", "TypeScript": "typescript", "Java": "java", "C": "c", "C++": "cpp", "Rust": "rust",
     "Script API": "script-api", "Behaviour packs": "behaviour-packs", "Resource packs": "resource-packs", "JSON UI": "json-ui", "Custom entities & items": "custom-entities", "Moderation tools": "moderation-tools",
     "HTML": "html", "CSS": "css", "REST APIs": "rest-apis", "Discord webhooks": "discord",

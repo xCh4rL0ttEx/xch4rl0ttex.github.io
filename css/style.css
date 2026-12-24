@@ -331,6 +331,7 @@ html,body{overflow-x:clip}
 .games{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .game{display:flex;flex-direction:column;gap:10px;padding:20px;border:3px double rgba(196,181,253,.3);border-radius:4px;background:var(--surface)}
 .game-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-icon{width:36px;height:36px;flex:none}
 .game-year{font-size:.72rem;color:var(--ink-dim)}
 .game h2{font-size:1.1rem;font-weight:700;line-height:1.3;margin:0}
 .game-by{font-size:.8rem;color:var(--accent-2);margin-top:-6px}
