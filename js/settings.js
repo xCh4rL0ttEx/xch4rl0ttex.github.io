@@ -250,7 +250,7 @@ window.SITE = {
   ],
 
   /* icons for skills and links, from images/icons. Raise the version after changing one */
-  iconsVersion: 2,
+  iconsVersion: 3,
   icons: { "Python": "python", "Lua": "lua", "Ruby": "ruby", "JavaScript": "javascript", "Kotlin": "kotlin", "C#": "csharp", "Swift": "swift", "TypeScript": "typescript", "Java": "java", "C": "c", "C++": "cpp", "Rust": "rust",
     "Script API": "script-api", "Behaviour packs": "behaviour-packs", "Resource packs": "resource-packs", "JSON UI": "json-ui", "Custom entities & items": "custom-entities", "Moderation tools": "moderation-tools",
     "HTML": "html", "CSS": "css", "REST APIs": "rest-apis", "Discord webhooks": "discord",
