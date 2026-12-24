@@ -186,10 +186,10 @@ window.SITE = {
 
   /* About page */
   aboutPage: {
-    lead: "I write scripts for Minecraft Bedrock, make plugins for Java servers, and build the tools that keep both a bit safer.",
+    lead: "Software developer by day. In my own time I write scripts for Minecraft Bedrock, make plugins for Java servers, and build tools that keep both a bit safer.",
     cards: [
-      { h: "What I build", p: "I co-own and run Sentinel-Database with a small team of devs. It logs, verifies and archives player behaviour across servers, so repeat offenders can’t just hop to the next one. Around that I make Script API systems, add-ons and Paper plugins." },
-      { h: "Where I work", p: "I’m the founder and CEO of Sentinel Systems, and I have a day job at Excalibur-Enterprises, the place that gave me a chance when nobody else would." },
+      { h: "What I build for fun", p: "All of this is a hobby. I’m the founder and CEO of Sentinel Systems, and I co-own and run Sentinel-Database with a small team of devs. It logs, verifies and archives player behaviour across servers, so repeat offenders can’t just hop to the next one. Around that I make Script API systems, add-ons and Paper plugins." },
+      { h: "Where I work", p: "I’m a Senior Software Developer at Excalibur-Enterprises. It’s my full-time job, and the place that gave me a chance when nobody else would." },
       { h: "How I’m wired", p: "I’m AuDHD, so when something grabs me it really grabs me. Right now that’s code, a fully rebuilt 2007 WRX on E85, and the same few songs on loop.", link: "More about that", url: "#neuro" },
       { h: "When I switch off", p: "If I’m not coding, I’m gaming. Single player only. I’m not really into multiplayer, to be honest with you all.", link: "What I play", url: "#games" }
     ]
@@ -198,9 +198,9 @@ window.SITE = {
   /* quick facts */
   facts: [
     { label: "Based in",    value: "Sheffield, UK" },
-    { label: "Role",        value: "CEO, Sentinel Systems" },
-    { label: "Co-owner",    value: "Sentinel-Database" },
-    { label: "Day job",     value: "Excalibur-Enterprises" },
+    { label: "Job",         value: "Senior Software Developer" },
+    { label: "Works at",    value: "Excalibur-Enterprises" },
+    { label: "Hobbies",     value: "Sentinel-Database and code" },
     { label: "Drives",      value: "2007 Subaru Impreza WRX" },
     { label: "Fuelled by",  value: "Energy drinks" },
     { label: "Games",       value: "Single player mostly" },
@@ -294,7 +294,7 @@ window.SITE = {
       { name: "Discord webhooks", info: "Sending alerts straight into a channel as they happen" }
     ] },
     { title: "Tools", note: "What I use to make it all", cols: 3, items: [
-      { name: "Git & GitHub", info: "Where all my projects live, and every mistake I’ve undone" },
+      { name: "Git & GitHub", info: "Where all my hobby projects live, and every mistake I’ve undone" },
       { name: "VS Code", info: "Where the code gets written, usually far too late at night" },
       { name: "Bedrock Dedicated Server", info: "For testing things before they get anywhere near real players" }
     ] },
