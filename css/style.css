@@ -452,3 +452,26 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .chip-record{border-color:rgba(244,114,182,.4);background:rgba(244,114,182,.07)}
 @media (max-width:920px){.story-end{grid-template-columns:1fr}}
 @media (max-width:560px){.story-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pull{padding:20px}.timeline{padding-left:26px}.timeline::before{left:6px}.tl-item::before{left:-25px}}
+
+/* one colour icons */
+.mark{display:inline-block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.mark-0{color:#a5b4fc}.mark-1{color:#c084fc}.mark-2{color:#f472b6}
+.with-mark{display:flex;align-items:center;gap:12px}
+h2.with-mark .mark{width:26px;height:26px}
+h1.with-mark{gap:14px}
+h1.with-mark .mark{width:1.15em;height:1.15em}
+.label-caps.with-mark{gap:9px}
+.label-caps .mark{width:16px;height:16px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-top .mark{width:26px;height:26px}
+.stat{position:relative}
+.stat .mark{position:absolute;top:9px;right:10px;width:18px;height:18px;opacity:.9}
+.stat small{padding-right:24px}
+.hero-metrics .m-label .mark{width:15px;height:15px;margin-right:8px;vertical-align:-3px}
+
+@media (min-width:921px){.stat-strip.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* no selecting text */
+.no-copy body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.no-copy input,.no-copy textarea{-webkit-user-select:text;user-select:text}
+.no-copy a{-webkit-user-drag:none}

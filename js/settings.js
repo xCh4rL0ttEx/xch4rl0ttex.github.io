@@ -131,7 +131,7 @@ window.SITE = {
   /* copy protection, add your domain to allowedHosts (e.g. "mysite.com") to block copies hosted elsewhere, leave empty to turn that part off */
   protect: {
     blockShortcuts: true,
-    copyCredit: true,
+    blockCopy: true,
     allowedHosts: ["xcharlottex.info", "xch4rl0ttex.github.io"]
   },
 
@@ -168,15 +168,15 @@ window.SITE = {
   },
 
   sections: {
-    about:    { title: "About",            sub: "Who I am, what I make and what I do when I’m not making it." },
-    games:    { title: "Games",            sub: "" },
-    projects: { title: "Projects",         sub: "" },
-    vehicle:  { title: "My Vehicle",       sub: "" },
-    setup:    { title: "My Setup",         sub: "" },
-    neuro:    { title: "Neurodivergence",  sub: "" },
-    past:     { title: "Past Life",        sub: "" },
-    privacy:  { title: "Privacy Policy",   sub: "" },
-    terms:    { title: "Terms of Use",     sub: "" }
+    about:    { title: "About", icon: "user",            sub: "Who I am, what I make and what I do when I’m not making it." },
+    games:    { title: "Games", icon: "game-controller",            sub: "What I play, and what really happens when I do." },
+    projects: { title: "Projects", icon: "code",         sub: "Things I’ve made in my own time, mostly for Minecraft." },
+    vehicle:  { title: "My Vehicle", icon: "car-profile",       sub: "" },
+    setup:    { title: "My Setup", icon: "desktop-tower",         sub: "" },
+    neuro:    { title: "Neurodivergence", icon: "brain",  sub: "" },
+    past:     { title: "Past Life", icon: "clock-counter-clockwise",        sub: "" },
+    privacy:  { title: "Privacy Policy", icon: "lock-key",   sub: "" },
+    terms:    { title: "Terms of Use", icon: "file-text",     sub: "" }
   },
 
   /* the line on Home */
@@ -188,27 +188,27 @@ window.SITE = {
   aboutPage: {
     lead: "Software developer by day. In my own time I write scripts for Minecraft Bedrock, make plugins for Java servers, and build tools that keep both a bit safer.",
     cards: [
-      { h: "What I build for fun", p: "All of this is a hobby. I’m the founder and CEO of Sentinel Systems, and I co-own and run Sentinel-Database with a small team of devs. It logs, verifies and archives player behaviour across servers, so repeat offenders can’t just hop to the next one. Around that I make Script API systems, add-ons and Paper plugins." },
-      { h: "Where I work", p: "I’m a Senior Software Developer at Excalibur-Enterprises. It’s my full-time job, and the place that gave me a chance when nobody else would." },
-      { h: "How I’m wired", p: "I’m AuDHD, so when something grabs me it really grabs me. Right now that’s code, a fully rebuilt 2007 WRX on E85, and the same few songs on loop.", link: "More about that", url: "#neuro" },
-      { h: "When I switch off", p: "If I’m not coding, I’m gaming. Single player only. I’m not really into multiplayer, to be honest with you all.", link: "What I play", url: "#games" }
+      { h: "What I build for fun", icon: "hammer", p: "All of this is a hobby. I’m the founder and CEO of Sentinel Systems, and I co-own and run Sentinel-Database with a small team of devs. It logs, verifies and archives player behaviour across servers, so repeat offenders can’t just hop to the next one. Around that I make Script API systems, add-ons and Paper plugins." },
+      { h: "Where I work", icon: "briefcase", p: "I’m a Senior Software Developer at Excalibur-Enterprises. It’s my full-time job, and the place that gave me a chance when nobody else would." },
+      { h: "How I’m wired", icon: "brain", p: "I’m AuDHD, so when something grabs me it really grabs me. Right now that’s code, a fully rebuilt 2007 WRX on E85, and the same few songs on loop.", link: "More about that", url: "#neuro" },
+      { h: "When I switch off", icon: "game-controller", p: "If I’m not coding, I’m gaming. Single player only. I’m not really into multiplayer, to be honest with you all.", link: "What I play", url: "#games" }
     ]
   },
 
   /* quick facts */
   facts: [
-    { label: "Based in",    value: "Sheffield, UK" },
-    { label: "Job",         value: "Senior Software Developer" },
-    { label: "Works at",    value: "Excalibur-Enterprises" },
-    { label: "Hobbies",     value: "Sentinel-Database and code" },
-    { label: "Drives",      value: "2007 Subaru Impreza WRX" },
-    { label: "Fuelled by",  value: "Energy drinks" },
-    { label: "Games",       value: "Single player mostly" },
-    { label: "Brain",       value: "Full AuDHD" }
+    { label: "Based in", icon: "map-pin",    value: "Sheffield, UK" },
+    { label: "Job", icon: "briefcase",         value: "Senior Software Developer" },
+    { label: "Works at", icon: "buildings",    value: "Excalibur-Enterprises" },
+    { label: "Hobbies", icon: "heart",     value: "Sentinel-Database and code" },
+    { label: "Drives", icon: "car-profile",      value: "2007 Subaru Impreza WRX" },
+    { label: "Fuelled by", icon: "lightning",  value: "Energy drinks" },
+    { label: "Games", icon: "game-controller",       value: "Single player mostly" },
+    { label: "Brain", icon: "brain",       value: "Full AuDHD" }
   ],
 
   games: [
-    { name: "Minecraft", icon: "game-minecraft",     tag: "Sandbox",  year: "2011", by: "Mojang Studios",
+    { name: "Minecraft Bedrock", icon: "game-minecraft",     tag: "Sandbox",  year: "2011", by: "Mojang Studios",
       about: "Open world sandbox about building, mining and surviving in a world made of blocks.",
       desc: "Six farms started, none finished, energy drink empty, sun’s up, build’s still “almost done.”" },
     { name: "Fallout 4", icon: "game-fallout",     tag: "RPG",      year: "2015", by: "Bethesda Game Studios",
@@ -225,36 +225,45 @@ window.SITE = {
       desc: "Tabbed out during a night run, came back to a volatile on her face, screamed, headphones still on, doing it again." },
     { name: "The Witcher 3", icon: "game-witcher",   tag: "RPG",      year: "2015", by: "CD Projekt Red",
       about: "Open world dark fantasy RPG following Geralt of Rivia, monster hunter, on the hunt for Ciri.",
-      desc: "Came for Gwent, forgot there was a plot, forty side quests open, romanced everyone, still hasn’t met Ciri." }
+      desc: "Came for Gwent, forgot there was a plot, forty side quests open, romanced everyone, still hasn’t met Ciri." },
+    { name: "Dungeon Defenders", icon: "game-dungeon-defenders", tag: "Tower defence", year: "2011", by: "Trendy Entertainment",
+      about: "Tower defence mixed with an action RPG. Build your defences, then fight off the waves yourself.",
+      desc: "Made for four players, played entirely alone. Spent an hour sorting loot, forgot to build anything, the crystal’s on fire." },
+    { name: "Vholume", icon: "game-vholume", tag: "Parkour", year: "2026", by: "Nathan Grange, Léonard Lemaitre & Niels Tiercelin",
+      about: "First-person parkour through a grim concrete city, where bureaucracy gets in the way of everything.",
+      desc: "Said one quick run, missed the same wall run thirty times, blamed the wall. It’s 3am and she’s half a second off gold." },
+    { name: "Metro Exodus", icon: "game-metro", tag: "Shooter", year: "2019", by: "4A Games",
+      about: "Post-apocalyptic shooter that leaves the Moscow Metro behind and crosses Russia by train.",
+      desc: "Stopped to admire the view, ran out of filters, then hid from one spider for twenty minutes with a flat torch." }
   ],
 
   projects: [
-    { name: "Sentinel-Database", badge: "Live service", lang: "MCBE / Web", wide: true,
+    { name: "Sentinel-Database", icon: "database", badge: "Live service", lang: "MCBE / Web", wide: true,
       desc: "An automated Minecraft behaviour reporting and archival system. It logs, verifies and archives player behaviour across servers, tracks repeat offenders and shares intelligence with partner security networks. Owned and operated by Sentinel Systems and run with a small team of devs.",
       /* features */
       features: [
-        { title: "Reporting", items: ["Minecraft reports", "Discord reports", "Report archives", "Evidence media"] },
-        { title: "Tracking",  items: ["Hacker stats", "Flagged players", "Escalations", "Suspicious keywords"] },
-        { title: "Lookups",   items: ["XUID", "Minecraft UUID", "Discord ID"] },
-        { title: "Sharing",   items: ["Partner networks", "Shared reports", "Shared news"] }
+        { title: "Reporting", icon: "file-text", items: ["Minecraft reports", "Discord reports", "Report archives", "Evidence media"] },
+        { title: "Tracking", icon: "crosshair",  items: ["Hacker stats", "Flagged players", "Escalations", "Suspicious keywords"] },
+        { title: "Lookups", icon: "magnifying-glass",   items: ["XUID", "Minecraft UUID", "Discord ID"] },
+        { title: "Sharing", icon: "share-network",   items: ["Partner networks", "Shared reports", "Shared news"] }
       ] },
-    { name: "Sentinel-Anticheat", badge: "Anti-cheat", lang: "Java / Kotlin", desc: "An anti-cheat plugin for Minecraft Java servers running Paper, with 34 checks including reach, fly, killaura, timer, scaffold and x-ray. It connects to Sentinel-Database by itself, reporting cheaters it bans and blocking known ones from joining. Lag compensation, Bedrock player support through Geyser, layered anti-xray, setbacks, first-person replays, a staff menu and Discord alerts.", url: "https://github.com/xCh4rL0ttEx/Sentinel-Anticheat", button: "See it on GitHub" },
-    { name: "Player List HUD", badge: "Plugin", lang: "Java", desc: "A plugin for Minecraft Java servers running Paper. It tidies up the Tab list with ranks, ping and a player count, and adds a /players menu with heads, pages and search. Players don’t need to install anything.", url: "https://github.com/xCh4rL0ttEx/Player-List-HUD", button: "See it on GitHub" },
-    { name: "Player Bounties", badge: "Plugin", lang: "Kotlin / Java", desc: "A plugin for Minecraft Java servers running Paper that lets players put money on each other’s heads. Bounties stack up, a board shows everyone who’s wanted, and whoever gets the kill gets paid. Alts can’t farm them.", url: "https://github.com/xCh4rL0ttEx/Player-Bounties", button: "See it on GitHub" },
-    { name: "Player Economy", badge: "Plugin", lang: "Java / Kotlin", desc: "Gives every player on a Paper server a balance, made to go with Player Bounties. /balance, /pay, a /baltop leaderboard and admin tools, and it works with any plugin that uses Vault for money.", url: "https://github.com/xCh4rL0ttEx/Player-Economy", button: "See it on GitHub" },
-    { name: "Player Keystrokes", badge: "Plugin & mod", lang: "Java / Kotlin", desc: "Shows every key and click a player presses, with clicks per second. A Paper plugin for servers (action bar, boss bar or sidebar) and a Fabric mod for players, with colours, see-through, size and position all customisable.", url: "https://github.com/xCh4rL0ttEx/Player-Keystrokes", button: "See it on GitHub" },
-    { name: "Player Homes", badge: "Plugin", lang: "Kotlin / Java", desc: "Lets players on a Paper server save homes and teleport back to them. /sethome, /home and a /homes menu with icons for each world, a short wait that cancels if you move or get hit, home limits by permission, and optional costs through Vault.", url: "https://github.com/xCh4rL0ttEx/Player-Homes", button: "See it on GitHub" },
-    { name: "Player Jobs", badge: "Plugin", lang: "Kotlin / Java", desc: "Pays players on a Paper server for their work. Six jobs, Miner, Woodcutter, Farmer, Digger, Hunter and Fisher, each with levels that raise the pay. Placed blocks and spawner mobs don’t pay, so it can’t be farmed. Pays through Vault.", url: "https://github.com/xCh4rL0ttEx/Player-Jobs", button: "See it on GitHub" },
-    { name: "Player Shops", badge: "Plugin", lang: "Kotlin / Java", desc: "Chest shops for Paper servers. Put a [Shop] sign on a chest or barrel, pick what it sells or buys and the price in a menu, and other players trade with a right-click. Shops are locked to their owner, and admin shops never run out. Uses Vault for money.", url: "https://github.com/xCh4rL0ttEx/Player-Shops", button: "See it on GitHub" },
-    { name: "Player Chat", badge: "Plugin", lang: "Kotlin / Java", desc: "Chat for Paper servers with ranks, @mentions that ping, /msg and /reply, ignoring players and [item] to show off what you’re holding. A word filter and anti-spam keep it clean, and staff can clear or lock chat and read private messages.", url: "https://github.com/xCh4rL0ttEx/Player-Chat", button: "See it on GitHub" },
-    { name: "Player Kits", badge: "Plugin", lang: "Kotlin / Java", desc: "Kits from a menu on Paper servers, with cooldowns, one-time kits, VIP kits and a starter kit for new players. Staff make kits in game from their own inventory and change the items in a chest. Kits can cost money through Vault.", url: "https://github.com/xCh4rL0ttEx/Player-Kits", button: "See it on GitHub" },
-    { name: "Player Graves", badge: "Plugin", lang: "Kotlin / Java", desc: "Keeps your things safe when you die on a Paper server. Your items and XP go into a grave with your head on it, locked to you for 5 minutes and gone after 30. A compass points you back to it, and /graves shows where it is and how long is left.", url: "https://github.com/xCh4rL0ttEx/Player-Graves", button: "See it on GitHub" },
-    { name: "Player Map", badge: "Plugin & mod", lang: "Kotlin / Java", desc: "A minimap for the corner of your screen, showing the land around you, other players, caves, and mobs as little pictures of their faces. The Fabric mod draws the map, and the Paper plugin lets servers choose what it can show.", url: "https://github.com/xCh4rL0ttEx/Player-Map", button: "See it on GitHub" },
-    { name: "One in a Binary", badge: "Web game", lang: "TypeScript / Rust / Ruby", desc: "A daily coding trivia game where the rarest answer wins. Seven prompts like “Name a Git command”, 25 seconds each, and the more obscure your answer, the more points it scores. Each prompt hides one answer worth the full 100.", url: "https://xcharlottex.info/1inabinary/", button: "Play One in a Binary" }
+    { name: "Sentinel-Anticheat", icon: "shield-check", badge: "Anti-cheat", lang: "Java / Kotlin", desc: "An anti-cheat plugin for Minecraft Java servers running Paper, with 34 checks including reach, fly, killaura, timer, scaffold and x-ray. It connects to Sentinel-Database by itself, reporting cheaters it bans and blocking known ones from joining. Lag compensation, Bedrock player support through Geyser, layered anti-xray, setbacks, first-person replays, a staff menu and Discord alerts.", url: "https://github.com/xCh4rL0ttEx/Sentinel-Anticheat", button: "See it on GitHub" },
+    { name: "Player List HUD", icon: "list-bullets", badge: "Plugin", lang: "Java", desc: "A plugin for Minecraft Java servers running Paper. It tidies up the Tab list with ranks, ping and a player count, and adds a /players menu with heads, pages and search. Players don’t need to install anything.", url: "https://github.com/xCh4rL0ttEx/Player-List-HUD", button: "See it on GitHub" },
+    { name: "Player Bounties", icon: "crosshair", badge: "Plugin", lang: "Kotlin / Java", desc: "A plugin for Minecraft Java servers running Paper that lets players put money on each other’s heads. Bounties stack up, a board shows everyone who’s wanted, and whoever gets the kill gets paid. Alts can’t farm them.", url: "https://github.com/xCh4rL0ttEx/Player-Bounties", button: "See it on GitHub" },
+    { name: "Player Economy", icon: "coins", badge: "Plugin", lang: "Java / Kotlin", desc: "Gives every player on a Paper server a balance, made to go with Player Bounties. /balance, /pay, a /baltop leaderboard and admin tools, and it works with any plugin that uses Vault for money.", url: "https://github.com/xCh4rL0ttEx/Player-Economy", button: "See it on GitHub" },
+    { name: "Player Keystrokes", icon: "keyboard", badge: "Plugin & mod", lang: "Java / Kotlin", desc: "Shows every key and click a player presses, with clicks per second. A Paper plugin for servers (action bar, boss bar or sidebar) and a Fabric mod for players, with colours, see-through, size and position all customisable.", url: "https://github.com/xCh4rL0ttEx/Player-Keystrokes", button: "See it on GitHub" },
+    { name: "Player Homes", icon: "house", badge: "Plugin", lang: "Kotlin / Java", desc: "Lets players on a Paper server save homes and teleport back to them. /sethome, /home and a /homes menu with icons for each world, a short wait that cancels if you move or get hit, home limits by permission, and optional costs through Vault.", url: "https://github.com/xCh4rL0ttEx/Player-Homes", button: "See it on GitHub" },
+    { name: "Player Jobs", icon: "hammer", badge: "Plugin", lang: "Kotlin / Java", desc: "Pays players on a Paper server for their work. Six jobs, Miner, Woodcutter, Farmer, Digger, Hunter and Fisher, each with levels that raise the pay. Placed blocks and spawner mobs don’t pay, so it can’t be farmed. Pays through Vault.", url: "https://github.com/xCh4rL0ttEx/Player-Jobs", button: "See it on GitHub" },
+    { name: "Player Shops", icon: "storefront", badge: "Plugin", lang: "Kotlin / Java", desc: "Chest shops for Paper servers. Put a [Shop] sign on a chest or barrel, pick what it sells or buys and the price in a menu, and other players trade with a right-click. Shops are locked to their owner, and admin shops never run out. Uses Vault for money.", url: "https://github.com/xCh4rL0ttEx/Player-Shops", button: "See it on GitHub" },
+    { name: "Player Chat", icon: "chats-circle", badge: "Plugin", lang: "Kotlin / Java", desc: "Chat for Paper servers with ranks, @mentions that ping, /msg and /reply, ignoring players and [item] to show off what you’re holding. A word filter and anti-spam keep it clean, and staff can clear or lock chat and read private messages.", url: "https://github.com/xCh4rL0ttEx/Player-Chat", button: "See it on GitHub" },
+    { name: "Player Kits", icon: "gift", badge: "Plugin", lang: "Kotlin / Java", desc: "Kits from a menu on Paper servers, with cooldowns, one-time kits, VIP kits and a starter kit for new players. Staff make kits in game from their own inventory and change the items in a chest. Kits can cost money through Vault.", url: "https://github.com/xCh4rL0ttEx/Player-Kits", button: "See it on GitHub" },
+    { name: "Player Graves", icon: "tombstone", badge: "Plugin", lang: "Kotlin / Java", desc: "Keeps your things safe when you die on a Paper server. Your items and XP go into a grave with your head on it, locked to you for 5 minutes and gone after 30. A compass points you back to it, and /graves shows where it is and how long is left.", url: "https://github.com/xCh4rL0ttEx/Player-Graves", button: "See it on GitHub" },
+    { name: "Player Map", icon: "map-trifold", badge: "Plugin & mod", lang: "Kotlin / Java", desc: "A minimap for the corner of your screen, showing the land around you, other players, caves, and mobs as little pictures of their faces. The Fabric mod draws the map, and the Paper plugin lets servers choose what it can show.", url: "https://github.com/xCh4rL0ttEx/Player-Map", button: "See it on GitHub" },
+    { name: "One in a Binary", icon: "binary", wide: true, badge: "Web game", lang: "TypeScript / Rust / Ruby", desc: "A daily coding trivia game where the rarest answer wins. Seven prompts like “Name a Git command”, 25 seconds each, and the more obscure your answer, the more points it scores. Each prompt hides one answer worth the full 100.", url: "https://xcharlottex.info/1inabinary/", button: "Play One in a Binary" }
   ],
 
   /* icons for skills and links, from images/icons. Raise the version after changing one */
-  iconsVersion: 4,
+  iconsVersion: 5,
   icons: { "Python": "python", "Lua": "lua", "Ruby": "ruby", "JavaScript": "javascript", "Kotlin": "kotlin", "C#": "csharp", "Swift": "swift", "TypeScript": "typescript", "Java": "java", "C": "c", "C++": "cpp", "Rust": "rust",
     "Script API": "script-api", "Behaviour packs": "behaviour-packs", "Resource packs": "resource-packs", "JSON UI": "json-ui", "Custom entities & items": "custom-entities", "Moderation tools": "moderation-tools",
     "HTML": "html", "CSS": "css", "REST APIs": "rest-apis", "Discord webhooks": "discord",
@@ -313,23 +322,23 @@ window.SITE = {
     power: "", torque: "",
     photos: [],
     stats: [
-      { label: "Fuel",    value: "E85" },
-      { label: "Turbo",   value: "Garrett G35-900" },
-      { label: "ECU",     value: "Haltech" },
-      { label: "Gearbox", value: "STI 6-speed" },
-      { label: "Brakes",  value: "STI Brembo" },
-      { label: "Tune",    value: "Pro dyno" }
+      { label: "Fuel", icon: "gas-can",    value: "E85" },
+      { label: "Turbo", icon: "fan",   value: "Garrett G35-900" },
+      { label: "ECU", icon: "cpu",     value: "Haltech" },
+      { label: "Gearbox", icon: "gear-six", value: "STI 6-speed" },
+      { label: "Brakes", icon: "disc",  value: "STI Brembo" },
+      { label: "Tune", icon: "gauge",    value: "Pro dyno" }
     ],
     blurb: "Bought it stock, then did what any sensible person with ADHD and a bank card does and rebuilt the entire thing. It’s loud, it’s on E85, it’s on a Haltech, and it makes a noise that genuinely scares small dogs. I love it.",
     groups: [
-      { title: "Engine Internals", items: ["Forged Manley pistons and rods", "ARP head studs", "Ferrea valve springs"] },
-      { title: "Cooling & Lubrication", items: ["Oil cooler and baffled sump", "Bigger radiator"] },
-      { title: "Turbo & Intake", items: ["Garrett G35-900 turbo", "Tial external wastegate", "Aftermarket exhaust manifold", "Process West front-mount intercooler", "Upgraded intake manifold"] },
-      { title: "Exhaust", items: ["3\" to 3.5\" turbo-back exhaust"] },
-      { title: "Fuel & Electronics", items: ["E85 fuel", "Injector Dynamics 2000cc+ injectors", "Twin Walbro fuel pumps", "Upgraded fuel rails and lines", "Haltech standalone ECU", "Professional dyno tune"] },
-      { title: "Drivetrain", items: ["STI 6-speed gearbox", "ACT heavy-duty clutch and flywheel", "Upgraded axles", "Cusco LSDs (front and rear)"] },
-      { title: "Brakes & Suspension", items: ["STI Brembo big brake kit", "Coilovers"] },
-      { title: "Wheels & Tyres", items: ["Wide wheels and tyres"] }
+      { title: "Engine Internals", icon: "engine", items: ["Forged Manley pistons and rods", "ARP head studs", "Ferrea valve springs"] },
+      { title: "Cooling & Lubrication", icon: "thermometer-cold", items: ["Oil cooler and baffled sump", "Bigger radiator"] },
+      { title: "Turbo & Intake", icon: "fan", items: ["Garrett G35-900 turbo", "Tial external wastegate", "Aftermarket exhaust manifold", "Process West front-mount intercooler", "Upgraded intake manifold"] },
+      { title: "Exhaust", icon: "wind", items: ["3\" to 3.5\" turbo-back exhaust"] },
+      { title: "Fuel & Electronics", icon: "circuitry", items: ["E85 fuel", "Injector Dynamics 2000cc+ injectors", "Twin Walbro fuel pumps", "Upgraded fuel rails and lines", "Haltech standalone ECU", "Professional dyno tune"] },
+      { title: "Drivetrain", icon: "gear", items: ["STI 6-speed gearbox", "ACT heavy-duty clutch and flywheel", "Upgraded axles", "Cusco LSDs (front and rear)"] },
+      { title: "Brakes & Suspension", icon: "disc", items: ["STI Brembo big brake kit", "Coilovers"] },
+      { title: "Wheels & Tyres", icon: "tire", items: ["Wide wheels and tyres"] }
     ]
   },
 
@@ -337,20 +346,20 @@ window.SITE = {
     heading: "My PC",
     subtitle: "Linux Mint • Ryzen 9 • RTX 4070 Ti SUPER",
     stats: [
-      { label: "CPU",     value: "Ryzen 9 5900X" },
-      { label: "GPU",     value: "RTX 4070 Ti SUPER" },
-      { label: "RAM",     value: "32 GB DDR4" },
-      { label: "Storage", value: "9 TB NVMe" },
-      { label: "OS",      value: "Linux Mint" }
+      { label: "CPU", icon: "cpu",     value: "Ryzen 9 5900X" },
+      { label: "GPU", icon: "graphics-card",     value: "RTX 4070 Ti SUPER" },
+      { label: "RAM", icon: "memory",     value: "32 GB DDR4" },
+      { label: "Storage", icon: "hard-drives", value: "9 TB NVMe" },
+      { label: "OS", icon: "linux-logo",      value: "Linux Mint" }
     ],
     blurb: "The machine where all the scripts, plugins, websites and late nights happen.",
     groups: [
-      { title: "Processor & Cooling", items: ["AMD Ryzen 9 5900X (12 cores, AM4)", "Arctic Liquid Freezer III 360 (360 mm AIO)"] },
-      { title: "Graphics", items: ["MSI GAMING X SLIM RTX 4070 Ti SUPER 16 GB"] },
-      { title: "Memory", items: ["32 GB (2 x 16 GB) DDR4-3600 CL16"] },
-      { title: "Storage", items: ["MSI SPATIUM M482 1 TB PCIe 4.0 NVMe (main)", "2 x MSI SPATIUM M461 4 TB PCIe 4.0 NVMe"] },
-      { title: "Motherboard & Power", items: ["B550 ATX motherboard (3 M.2 slots)", "MSI A750GL PCIE5 750 W 80+ Gold"] },
-      { title: "Case & OS", items: ["MSI MPG Sekira 100P ATX mid tower", "Linux Mint (Cinnamon edition)"] }
+      { title: "Processor & Cooling", icon: "cpu", items: ["AMD Ryzen 9 5900X (12 cores, AM4)", "Arctic Liquid Freezer III 360 (360 mm AIO)"] },
+      { title: "Graphics", icon: "graphics-card", items: ["MSI GAMING X SLIM RTX 4070 Ti SUPER 16 GB"] },
+      { title: "Memory", icon: "memory", items: ["32 GB (2 x 16 GB) DDR4-3600 CL16"] },
+      { title: "Storage", icon: "hard-drives", items: ["MSI SPATIUM M482 1 TB PCIe 4.0 NVMe (main)", "2 x MSI SPATIUM M461 4 TB PCIe 4.0 NVMe"] },
+      { title: "Motherboard & Power", icon: "circuitry", items: ["B550 ATX motherboard (3 M.2 slots)", "MSI A750GL PCIE5 750 W 80+ Gold"] },
+      { title: "Case & OS", icon: "desktop-tower", items: ["MSI MPG Sekira 100P ATX mid tower", "Linux Mint (Cinnamon edition)"] }
     ]
   },
 
@@ -404,35 +413,35 @@ window.SITE = {
   neuro: {
     sub: "Autism and ADHD sharing one head, and what that actually looks like day to day.",
     stats: [
-      { label: "Brain",      value: "AuDHD" },
-      { label: "Focus",      value: "All or nothing" },
-      { label: "Attachment", value: "0 or 100" },
-      { label: "Bad days",   value: "Can last weeks" }
+      { label: "Brain", icon: "brain",      value: "AuDHD" },
+      { label: "Focus", icon: "target",      value: "All or nothing" },
+      { label: "Attachment", icon: "magnet", value: "0 or 100" },
+      { label: "Bad days", icon: "cloud-rain",   value: "Can last weeks" }
     ],
     lead: "I’m AuDHD, autism and ADHD, sharing the same head and constantly arguing about it.",
     chapters: [
-      { h: "Hyperfixations", p: [
+      { h: "Hyperfixations", icon: "lightning", p: [
         "The hyperfixations are the loudest part. When something grabs me it grabs me fully, and suddenly it’s four in the morning and I’ve rebuilt the same script six times and it’s still not right."
       ], chips: ["Code", "The WRX", "Same songs on loop", "Big headphones", "Energy drinks"] },
-      { h: "People", p: [
+      { h: "People", icon: "users-three", p: [
         "The hardest part isn’t the hyperfocus, though. It’s people. When I talk to someone and I click with them, I latch on. It’s not a conscious thing, it just happens.",
         "We talk every day for weeks, months, and they become part of the routine. A person I check in with. A constant."
       ]},
-      { h: "The silence", p: [
+      { h: "The silence", icon: "chat-circle-slash", p: [
         "And then one day they don’t reply. Then a few days pass. Then weeks. No argument, no explanation, just silence.",
         "That’s the part that breaks me. I don’t get a reason, so my brain writes a hundred of them, and none of them are kind."
       ]},
-      { h: "The spiral", p: [
+      { h: "The spiral", icon: "spiral", p: [
         "I spiral. Every time. It doesn’t matter how many times it’s happened before, the same drop happens, into the same pit.",
         "I lose interest in everything, I go quiet, I stop eating properly, and I convince myself I did something wrong that I can’t remember doing. It can take weeks to come back out of it."
       ]}
     ],
     quote: "Attachment is either zero or one hundred for me and there is no in-between.",
-    closing: { h: "What I want you to know", p: [
+    closing: { h: "What I want you to know", icon: "hand-heart", p: [
       "I don’t do it on purpose. I’m not clingy because I’m needy, I’m clingy because attachment is either zero or one hundred for me.",
       "If you become a person I trust, you become a permanent fixture. So when a fixture disappears without a word, it doesn’t just sting. It destabilises me."
     ]},
-    tips: { h: "If I’ve latched on to you", items: [
+    tips: { h: "If I’ve latched on to you", icon: "info", items: [
       "It’s not on purpose, it just happens",
       "If you need space, tell me. A reason I can handle",
       "It’s the silence with no explanation that hurts"
@@ -443,31 +452,31 @@ window.SITE = {
   past: {
     sub: "Where I came from, what I did, and how I got out the other side.",
     stats: [
-      { label: "Record",      value: "Not small" },
-      { label: "Owned",       value: "Every bit of it" },
-      { label: "Way out",     value: "Excalibur-Enterprises" },
-      { label: "Friends for", value: "12 to 13 years" }
+      { label: "Record", icon: "file-text",      value: "Not small" },
+      { label: "Owned", icon: "fingerprint",       value: "Every bit of it" },
+      { label: "Way out", icon: "door-open",     value: "Excalibur-Enterprises" },
+      { label: "Friends for", icon: "handshake", value: "12 to 13 years" }
     ],
     timeline: [
-      { when: "Childhood", h: "A chaotic kid in a chaotic house", p: [
+      { when: "Childhood", h: "A chaotic kid in a chaotic house", icon: "house", p: [
         "My childhood was not calm. I was a chaotic kid in a chaotic house."
       ]},
-      { when: "Teenage years", h: "The rules didn’t apply to me", p: [
+      { when: "Teenage years", h: "The rules didn’t apply to me", icon: "lightning", p: [
         "By the time I was a teenager I’d already decided the rules didn’t apply to me. I was in and out of trouble constantly, fights at school, fights outside of it, people around me who thought I was fun to be around for exactly that reason."
       ]},
-      { when: "It caught up", h: "The record", p: [
+      { when: "It caught up", h: "The record", icon: "gavel", p: [
         "It escalated. I’m not going to pretend it didn’t. By the time it caught up with me properly I had a criminal record that is not small, and I’m not going to dress it up as a phase.",
         "The record is what it is. I own every one of them."
       ], record: ["Assault", "Battery", "Class A, intent to use", "Class A, intent to distribute", "Carrying an illegal weapon"] },
-      { when: "The years after", h: "Hearing no before it was said", p: [
+      { when: "The years after", h: "Hearing no before it was said", icon: "prohibit", p: [
         "The record followed me for years. It cost me jobs, several. You get to the final interview, they run the check, and you watch the energy in the room change.",
         "I got very good at hearing a no before it was said out loud."
       ]},
-      { when: "The turning point", h: "Excalibur-Enterprises", p: [
+      { when: "The turning point", h: "Excalibur-Enterprises", icon: "handshake", p: [
         "The thing that finally gave me a way out was a person, not a system. Excalibur-Enterprises gave me a chance when nobody else would, and the reason is simple: the founder is one of my oldest friends.",
         "We’ve known each other twelve, thirteen years. They knew exactly who I was before the record, because they were there for most of it."
       ]},
-      { when: "Now", now: true, h: "Still carrying it, still here", p: [
+      { when: "Now", now: true, h: "Still carrying it, still here", icon: "sun-horizon", p: [
         "I’m not going to say I fixed everything. I didn’t. I still have a record, I still have the history, and I still carry it.",
         "But I have a job I care about, a team that trusts me, and a reason to get up that isn’t just “because I have to.” That’s more than a lot of people get, and I know it."
       ]}
