@@ -319,8 +319,8 @@ window.SITE = {
     heading: "2007 Subaru Impreza WRX",
     subtitle: "Gunmetal Silver • E85 • Built, not bought",
     /* the 3D car: picture shows first and if 3D can't load, turn is where it starts in degrees, credit has to stay for the licence */
-    model: { src: "images/car/wrx-sti.glb", picture: "images/car/wrx-sti.webp", alt: "Gunmetal silver Subaru Impreza WRX", hint: "Drag to turn it around", turn: 240,
-      credit: { name: "Mona x Supercars", url: "https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-version-vi-gc8-457f01e7e8d14b088e3f092c1be9e75c", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", note: "repainted" } },
+    model: { src: "images/car/wrx-sti.glb?v=850e7f58", picture: "images/car/wrx-sti.webp?v=48dc2ec5", alt: "Gunmetal silver Subaru Impreza WRX", hint: "Drag to turn it around", turn: 240,
+      credit: { name: "Mona x Supercars", url: "https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-version-vi-gc8-457f01e7e8d14b088e3f092c1be9e75c", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/", note: "repainted with new plates" } },
     /* photos: { src: "url", alt: "text" } */
     power: "", torque: "",
     photos: [],

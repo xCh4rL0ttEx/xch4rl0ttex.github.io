@@ -87,7 +87,7 @@ body{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;background:var(
 .spec-grid .card{padding:20px;gap:10px}
 .spec-grid .card h2{font-size:1.05rem}
 .turntable{position:relative;margin-bottom:18px;border:3px double var(--line);border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,rgba(192,132,252,.2),rgba(244,114,182,.07) 45%,transparent 72%)}
-.turn-stage{position:relative;aspect-ratio:2/1;cursor:grab;outline-offset:-4px}
+.turn-stage{position:relative;aspect-ratio:16/9;cursor:grab;outline-offset:-4px}
 .turn-stage:active{cursor:grabbing}
 .turn-stage img,.turn-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .turn-stage img{object-fit:contain;transition:opacity .4s}
@@ -97,7 +97,7 @@ body{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;background:var(
 .turn-credit{margin:0;padding:8px 12px;text-align:center;font-size:12px;opacity:.7;border-top:1px solid var(--line)}
 .turn-credit a{color:inherit;text-decoration:underline}
 @keyframes turn-load{to{opacity:.55}}
-@media (max-width:640px){.turn-stage{aspect-ratio:4/3}}
+@media (max-width:640px){.turn-stage{aspect-ratio:6/5}.turn-hint{bottom:4px}}
 @media (prefers-reduced-motion:reduce){.turn-stage.loading img{animation:none}}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .gallery button{aspect-ratio:4/3;padding:0;overflow:hidden;cursor:pointer;background:none;border:1px solid var(--line);border-radius:var(--radius-md)}

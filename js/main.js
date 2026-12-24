@@ -181,7 +181,7 @@
     stage.setAttribute('role','img');stage.setAttribute('aria-label',m.alt||'');
     function start(){
       if(started)return;started=true;
-      import('./car.js?v=cbafb5da').then(function(c){return c.showCar(stage,m)}).then(function(){
+      import('./car.js?v=fab7dbf7').then(function(c){return c.showCar(stage,m)}).then(function(){
         stage.classList.remove('loading');stage.classList.add('ready');
       }).catch(function(){stage.classList.remove('loading');hint.remove()});
     }
