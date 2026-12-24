@@ -249,13 +249,18 @@ window.SITE = {
     { name: "One in a Binary", badge: "Web game", lang: "TypeScript / Rust / Ruby", desc: "A daily coding trivia game where the rarest answer wins. Seven prompts like “Name a Git command”, 25 seconds each, and the more obscure your answer, the more points it scores. Each prompt hides one answer worth the full 100.", url: "https://xcharlottex.info/1inabinary/", button: "Play One in a Binary" }
   ],
 
-  /* icons for languages, from images/icons */
-  icons: { "Python": "python", "Lua": "lua", "Ruby": "ruby", "JavaScript": "javascript", "Kotlin": "kotlin", "C#": "csharp", "Swift": "swift", "TypeScript": "typescript", "Java": "java", "C": "c", "C++": "cpp", "Rust": "rust" },
+  /* icons for skills and links, from images/icons */
+  icons: { "Python": "python", "Lua": "lua", "Ruby": "ruby", "JavaScript": "javascript", "Kotlin": "kotlin", "C#": "csharp", "Swift": "swift", "TypeScript": "typescript", "Java": "java", "C": "c", "C++": "cpp", "Rust": "rust",
+    "Script API": "script-api", "Behaviour packs": "behaviour-packs", "Resource packs": "resource-packs", "JSON UI": "json-ui", "Custom entities & items": "custom-entities", "Moderation tools": "moderation-tools",
+    "HTML": "html", "CSS": "css", "REST APIs": "rest-apis", "Discord webhooks": "discord",
+    "Git & GitHub": "github", "VS Code": "vs-code", "Bedrock Dedicated Server": "server",
+    "Car building": "car", "Engine & turbo upgrades": "turbo", "Gaming": "gamepad",
+    "Discord Profile": "discord", "Sentinel-Database": "database", "GitHub Profile": "github" },
 
-  /* skills, a percent shows a progress bar and icons: true shows the icons above */
+  /* skills, a percent shows a progress bar */
   skills: [
-    { title: "Languages",         note: "From the ones I find easiest to the hardest", icons: true, items: ["Python", "Lua", "Ruby", "JavaScript", "Kotlin", "C#", "Swift", "TypeScript", "Java", "C", "C++"] },
-    { title: "Currently learning", note: "I don’t know all of it yet", icons: true, items: [{ name: "Rust", percent: 67 }] },
+    { title: "Languages",         note: "From the ones I find easiest to the hardest", items: ["Python", "Lua", "Ruby", "JavaScript", "Kotlin", "C#", "Swift", "TypeScript", "Java", "C", "C++"] },
+    { title: "Currently learning", note: "I don’t know all of it yet", items: [{ name: "Rust", percent: 67 }] },
     { title: "Minecraft Bedrock", items: ["Script API", "Behaviour packs", "Resource packs", "JSON UI", "Custom entities & items", "Moderation tools"] },
     { title: "Web",               items: ["HTML", "CSS", "JavaScript", "REST APIs", "Discord webhooks"] },
     { title: "Tools",             items: ["Git & GitHub", "VS Code", "Bedrock Dedicated Server"] },

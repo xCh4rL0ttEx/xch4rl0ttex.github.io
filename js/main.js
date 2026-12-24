@@ -36,10 +36,17 @@
   $('dname').textContent=S.discordCopy;
 
   /* About */
+  /* put an icon in front of its name */
+  function addIcon(chip,name){
+    var file=(S.icons||{})[name];if(!file)return chip;
+    var i=el('img','chip-icon');i.src='images/icons/'+file+'.svg';i.alt='';i.width=16;i.height=16;
+    chip.classList.add('has-icon');chip.insertBefore(i,chip.firstChild);
+    return chip;
+  }
   function linkChip(l){
     if(!l.url){var c=el('span','chip chip-soon');c.appendChild(document.createTextNode(l.label));c.appendChild(el('em',null,'coming soon'));c.title=l.label+' link coming soon';return c}
     var ext=l.url.charAt(0)!=='#';
-    var a=el('a','chip',l.label);a.href=l.url;if(ext){a.target='_blank';a.rel='noopener'}return a;
+    var a=el('a','chip',l.label);a.href=l.url;if(ext){a.target='_blank';a.rel='noopener'}return addIcon(a,l.label);
   }
   var about=$('about');head(about,'about');
   var ab=el('div','story-body');
@@ -52,13 +59,6 @@
     about.appendChild(fg);
   }
   about.appendChild(el('h2','about-h','Skills'));
-  /* put the language's icon in front of its name */
-  function addIcon(chip,name){
-    var file=(S.icons||{})[name];if(!file)return chip;
-    var i=el('img','chip-icon');i.src='images/icons/'+file+'.svg';i.alt='';i.width=16;i.height=16;
-    chip.classList.add('has-icon');chip.insertBefore(i,chip.firstChild);
-    return chip;
-  }
   /* skill still being learned, with a progress bar */
   function learnChip(t){
     var c=el('span','chip mono chip-learn',t.name),bar=el('span','learn-bar'),fill=el('span');
@@ -74,7 +74,7 @@
     if(g.note)box.appendChild(el('p','skill-note',g.note));
     var ch=el('div','chips');(g.items||[]).forEach(function(t){
       var text=typeof t==='string',c=text?el('span','chip mono',t):learnChip(t);
-      ch.appendChild(g.icons?addIcon(c,text?t:t.name):c);
+      ch.appendChild(addIcon(c,text?t:t.name));
     });
     box.appendChild(ch);sg.appendChild(box);
   });
