@@ -701,6 +701,8 @@
     function fmt(s){if(!isFinite(s)||s<0)s=0;var m=Math.floor(s/60),ss=Math.floor(s%60);return m+':'+('0'+ss).slice(-2)}
     function mUI(on){mPlay.innerHTML=on?icoPause:icoPlay;mPlay.setAttribute('aria-label',on?'Pause':'Play');mBtn.classList.toggle('playing',on)}
     function volUI(){var m=audio.muted||audio.volume===0;mMute.innerHTML=m?icoMute:icoVol;mMute.setAttribute('aria-label',audio.muted?'Unmute':'Mute');volVal.textContent=audio.muted?'Muted':Math.round(audio.volume*100)+'%'}
+    /* how full a slider looks, 0 to 1 */
+    function fill(x){x.style.setProperty('--p',(x.value-x.min)/(x.max-x.min))}
     function mStart(){var p=audio.play();if(p&&p.catch)p.catch(function(){})}
     function showTrack(){
       var t=TR[cur];titleEl.textContent=t.title||'Background music';art.textContent='';
@@ -708,10 +710,10 @@
     }
     function goTrack(i){
       cur=(i+TR.length)%TR.length;seeking=false;
-      seek.value=0;seek.disabled=true;tCur.textContent=tDur.textContent='0:00';
+      seek.value=0;fill(seek);seek.disabled=true;tCur.textContent=tDur.textContent='0:00';
       showTrack();audio.src=TR[cur].url;mStart();
     }
-    mUI(false);volUI();showTrack();
+    mUI(false);volUI();showTrack();fill(seek);fill(mSlider);
 
     audio.addEventListener('play',function(){mUI(true);put('music:on','1')});
     audio.addEventListener('pause',function(){mUI(false)});
@@ -720,16 +722,16 @@
     var seeking=false;
     audio.addEventListener('timeupdate',function(){
       if(seeking||!isFinite(audio.duration))return;
-      seek.value=(audio.currentTime/audio.duration)*100;tCur.textContent=fmt(audio.currentTime);
+      seek.value=(audio.currentTime/audio.duration)*100;fill(seek);tCur.textContent=fmt(audio.currentTime);
     });
-    seek.addEventListener('input',function(){seeking=true;if(isFinite(audio.duration))tCur.textContent=fmt(audio.duration*seek.value/100)});
+    seek.addEventListener('input',function(){seeking=true;fill(seek);if(isFinite(audio.duration))tCur.textContent=fmt(audio.duration*seek.value/100)});
     seek.addEventListener('change',function(){if(isFinite(audio.duration))audio.currentTime=audio.duration*seek.value/100;seeking=false});
 
     mPrev.addEventListener('click',function(){if(audio.currentTime>3)audio.currentTime=0;else goTrack(cur-1)});
     mNext.addEventListener('click',function(){goTrack(cur+1)});
     audio.addEventListener('ended',function(){if(TR.length>1&&(cur<TR.length-1||M.loop!==false))goTrack(cur+1)});
     mPlay.addEventListener('click',function(){if(audio.paused)mStart();else{audio.pause();put('music:on','0')}});
-    mSlider.addEventListener('input',function(){audio.volume=parseFloat(mSlider.value);if(audio.volume>0)audio.muted=false;put('music:vol',mSlider.value);volUI()});
+    mSlider.addEventListener('input',function(){fill(mSlider);audio.volume=parseFloat(mSlider.value);if(audio.volume>0)audio.muted=false;put('music:vol',mSlider.value);volUI()});
     mMute.addEventListener('click',function(){audio.muted=!audio.muted;volUI()});
 
     var moved=false;

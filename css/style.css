@@ -513,3 +513,17 @@ h1.with-mark .mark{width:1.15em;height:1.15em}
   .site-nav .mark{display:inline-block;width:20px;height:20px;flex:none}
 }
 @media (prefers-reduced-motion:reduce){.site-nav,.nav-toggle span{transition:none}}
+
+/* bigger player sliders for touch */
+@media (pointer:coarse){
+  .music-pop{width:min(420px,calc(100vw - 20px))}
+  .mp-seek{gap:0;margin-bottom:12px}
+  .mp-seek input,.mp-vol input{height:44px;background:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+  .mp-seek input::-webkit-slider-runnable-track,.mp-vol input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2)) 0 0/calc(12px + var(--p,0)*(100% - 24px)) 100% no-repeat,var(--line)}
+  .mp-seek input::-moz-range-track,.mp-vol input::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2)) 0 0/calc(12px + var(--p,0)*(100% - 24px)) 100% no-repeat,var(--line)}
+  .mp-seek input::-webkit-slider-thumb,.mp-vol input::-webkit-slider-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#e9d5ff;box-shadow:0 0 0 4px rgba(192,132,252,.3);margin-top:-8px}
+  .mp-seek input::-moz-range-thumb,.mp-vol input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#e9d5ff;box-shadow:0 0 0 4px rgba(192,132,252,.3)}
+  .mp-skip,.mp-mute{width:44px;height:44px;padding:0}
+  .mp-skip svg,.mp-mute svg{width:24px;height:24px}
+  .mp-vol{gap:6px}
+}
