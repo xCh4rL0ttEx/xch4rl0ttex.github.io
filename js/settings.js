@@ -68,6 +68,45 @@ window.SITE = {
     sleep: "02:27"
   },
 
+  /* holidays off work, for the status (England bank holidays and the big days)
+     monday 1 is the first Monday of the month, -1 is the last, easter is days from Easter Sunday
+     bank: true also gives the next free weekday off when it lands on a weekend
+     one-off days can be added like { name: "Extra bank holiday", date: "2027-06-04" } */
+  holidays: [
+    { name: "New Year’s Day",         month: 1,  day: 1, bank: true, lines: [
+      "Happy New Year, I’m not moving today",
+      "New year, same sleep schedule",
+      "Off work, recovering from midnight"
+    ]},
+    { name: "Good Friday",            easter: -2 },
+    { name: "Easter Sunday",          easter: 0 },
+    { name: "Easter Monday",          easter: 1 },
+    { name: "May Day bank holiday",   month: 5,  monday: 1 },
+    { name: "Spring bank holiday",    month: 5,  monday: -1 },
+    { name: "Summer bank holiday",    month: 8,  monday: -1 },
+    { name: "Christmas Eve",          month: 12, day: 24, lines: [
+      "Off work, it’s Christmas Eve",
+      "Wrapping presents at the last minute",
+      "No work today, don’t ask me about it"
+    ]},
+    { name: "Christmas Day",          month: 12, day: 25, bank: true, lines: [
+      "Merry Christmas, I’m off work",
+      "Too much food, zero regrets",
+      "Off for Christmas, probably still coding",
+      "Christmas Day, replies will be slow"
+    ]},
+    { name: "Boxing Day",             month: 12, day: 26, bank: true, lines: [
+      "Off work, living on leftovers",
+      "Boxing Day, not leaving the house",
+      "Off for Boxing Day, gaming most of it"
+    ]},
+    { name: "New Year’s Eve",         month: 12, day: 31, lines: [
+      "Off work, seeing the year out",
+      "Last commits of the year",
+      "New Year’s Eve, staying up late for once (lie)"
+    ]}
+  ],
+
   /* status lines for each part of the day */
   nowStates: {
     waking: { label: "Waking up", lines: [
@@ -98,6 +137,13 @@ window.SITE = {
       "Out in the WRX",
       "Gaming most of the day",
       "Finally catching up on Discord"
+    ]},
+    /* used on holidays without their own lines, the label is the holiday's name */
+    holiday: { label: "Holiday", lines: [
+      "Off work, it’s a holiday",
+      "Holiday, so no alarm today",
+      "Off today, probably coding anyway",
+      "No work today, gaming instead"
     ]},
     late: { label: "Still up", lines: [
       "Still up, obviously",

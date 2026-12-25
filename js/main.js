@@ -409,34 +409,71 @@
   }
   function mins(t){var p=String(t).split(':');return (+p[0])*60+(+p[1]||0)}
   function clock12(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mm=m%60,ap=h<12?'am':'pm';h=h%12||12;return h+(mm?':'+('0'+mm).slice(-2):'')+ap}
+  /* t is midnight of the day as a UTC time, so days can be added */
+  var DAY=86400000;
   function zoneNow(){
-    var parts={};
-    try{new Intl.DateTimeFormat('en-GB',{timeZone:S.timeZone,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){parts[p.type]=p.value})}catch(e){var d=new Date();return {dow:d.getDay(),m:d.getHours()*60+d.getMinutes()}}
-    var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
-    return {dow:days[parts.weekday],m:(+parts.hour%24)*60+(+parts.minute)};
+    var p={};
+    try{new Intl.DateTimeFormat('en-GB',{timeZone:S.timeZone,year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value})}catch(e){var d=new Date();return {t:Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),m:d.getHours()*60+d.getMinutes()}}
+    return {t:Date.UTC(p.year,p.month-1,p.day),m:(p.hour%24)*60+p.minute};
   }
-  function workOn(dow){var w=(SCH.work||{})[dow];return w?{start:mins(w[0]),end:mins(w[1])}:null}
-  function wakeOn(dow){var w=workOn(dow);return w?w.start-(SCH.wakeBeforeWork==null?60:SCH.wakeBeforeWork):mins(SCH.wakeDayOff||'10:00')}
-  function workTodayText(dow){var w=workOn(dow);return w?'Work at '+clock12(w.start):'Day off today'}
+  function dowOf(t){return new Date(t).getUTCDay()}
+  /* Holidays */
+  function easter(y){
+    var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),h=(19*a+b-d-g+15)%30;
+    var i=Math.floor(c/4),j=c%4,l=(32+2*e+2*i-h-j)%7,n=Math.floor((a+11*h+22*l)/451),q=h+l-7*n+114;
+    return Date.UTC(y,Math.floor(q/31)-1,q%31+1);
+  }
+  function holidayDate(h,y){
+    if(h.date){var p=h.date.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+    if(h.easter!=null)return easter(y)+h.easter*DAY;
+    if(h.monday){
+      if(h.monday<0){var end=Date.UTC(y,h.month,0);return end-((dowOf(end)+6)%7)*DAY}
+      var first=Date.UTC(y,h.month-1,1);return first+((8-dowOf(first))%7+(h.monday-1)*7)*DAY;
+    }
+    return Date.UTC(y,h.month-1,h.day);
+  }
+  var holCache={};
+  function holidaysIn(y){
+    if(holCache[y])return holCache[y];
+    var out={},moved=[];
+    (S.holidays||[]).forEach(function(h){
+      var t=holidayDate(h,y),dow=dowOf(t);
+      out[t]={name:h.name,lines:h.lines};
+      if(h.bank&&(dow===0||dow===6))moved.push({h:h,t:t});
+    });
+    /* weekend bank holidays move to the next free weekday */
+    moved.forEach(function(x){
+      var t=x.t;
+      while(dowOf(t)===0||dowOf(t)===6||out[t])t+=DAY;
+      out[t]={name:x.h.name+' bank holiday'};
+    });
+    return holCache[y]=out;
+  }
+  function holidayOn(t){return holidaysIn(new Date(t).getUTCFullYear())[t]||null}
+  function workOn(t){var w=holidayOn(t)?null:(SCH.work||{})[dowOf(t)];return w?{start:mins(w[0]),end:mins(w[1])}:null}
+  function wakeOn(t){var w=workOn(t);return w?w.start-(SCH.wakeBeforeWork==null?60:SCH.wakeBeforeWork):mins(SCH.wakeDayOff||'10:00')}
+  function workTodayText(t){var w=workOn(t),h=holidayOn(t);return w?'Work at '+clock12(w.start):h?'Off for '+h.name:'Day off today'}
   function scheduleState(){
-    var n=zoneNow(),dow=n.dow,m=n.m,w=workOn(dow),wake=wakeOn(dow);
+    var n=zoneNow(),t=n.t,m=n.m,w=workOn(t),wake=wakeOn(t),hol=holidayOn(t);
     var wind=mins(SCH.windDown||'02:00'),sleep=mins(SCH.sleep||'03:00');
-    if(m<wind)return {key:'late',hint:workTodayText(dow)};
+    if(m<wind)return {key:'late',hint:workTodayText(t)};
     if(m<sleep)return {key:'winding',hint:'Up at '+clock12(wake)};
     if(m<wake)return {key:'sleeping',hint:'Up around '+clock12(wake)};
     if(w&&m<w.start)return {key:'waking',hint:'Work at '+clock12(w.start)};
     if(w&&m<w.end)return {key:'work',hint:'Finishes at '+clock12(w.end)};
-    var tw=workOn((dow+1)%7);
-    return {key:w?'free':'dayoff',hint:tw?'Work tomorrow at '+clock12(tw.start):'Day off tomorrow'};
+    var tw=workOn(t+DAY),hint=tw?'Work tomorrow at '+clock12(tw.start):'Day off tomorrow';
+    if(hol)return {key:'holiday',hint:hint,label:hol.name,lines:hol.lines};
+    return {key:w?'free':'dayoff',hint:hint};
   }
   var lastKey=null,k=0,timer=null;
   function renderStatus(){
     var s=scheduleState();
     /* on Discord during sleep hours means not asleep */
     if(s.key==='sleeping'&&onDiscord)s={key:'awakeAtNight',hint:s.hint.replace('Up around','Up at')};
-    var st=NS[s.key]||{},lines=st.lines||S.statuses||[''];
-    if(s.key!==lastKey){lastKey=s.key;k=0}
-    var label=st.label||'',text=lines[k%lines.length]||'',hi=null;
+    var st=NS[s.key]||{},lines=s.lines||st.lines||S.statuses||[''];
+    var id=s.key+(s.label||'');
+    if(id!==lastKey){lastKey=id;k=0}
+    var label=s.label||st.label||'',text=lines[k%lines.length]||'',hi=null;
     var P=presence;
     var aLab={stream:'Streaming',game:'Playing',listen:'Spotify',watch:'Watching',compete:'Competing'};
     var aCol={stream:'stream',game:'gaming',listen:'listen',watch:'watch',compete:'gaming'};
@@ -447,8 +484,8 @@
       if(P.kind==='listen')hi=P.hi;
     }else{
       var custom=(P&&P.kind==='custom')?P.txt:'';
-      if(custom&&(s.key==='free'||s.key==='dayoff'||s.key==='late'||s.key==='winding'||s.key==='awakeAtNight'))text=custom;
-      pill.className='now now-'+(s.key==='awakeAtNight'?'late':s.key);
+      if(custom&&(s.key==='free'||s.key==='dayoff'||s.key==='holiday'||s.key==='late'||s.key==='winding'||s.key==='awakeAtNight'))text=custom;
+      pill.className='now now-'+(s.key==='awakeAtNight'?'late':s.key==='holiday'?'dayoff':s.key);
     }
     labelEl.textContent=label;hintEl.textContent=s.hint?'('+s.hint+')':'';
     swapText(text,hi);
